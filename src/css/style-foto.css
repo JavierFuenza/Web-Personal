@@ -1,0 +1,58 @@
+/* Detalle de foto. Reutiliza los tokens del sitio: negro / azure / gainsboro,
+   marcos double como en .foto-perfil. */
+
+.foto-detalle {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 2.5rem;
+  margin-top: 3rem;
+}
+
+@media (max-width: 680px) {
+  .foto-detalle {
+    grid-template-columns: 1fr;
+  }
+}
+
+.foto-detalle-img img {
+  width: 100%;
+  height: auto;
+  border: 10px double rgb(186, 140, 99);
+}
+
+.foto-detalle-info h1 {
+  margin-bottom: 1rem;
+}
+
+.foto-detalle-info .desc {
+  margin-bottom: 1.5rem;
+}
+
+.meta-row {
+  display: flex;
+  gap: 0.75rem;
+  padding: 6px 0;
+  border-bottom: 1px solid gainsboro;
+}
+
+.meta-k {
+  min-width: 110px;
+  color: bisque;
+  font-size: small;
+}
+
+.meta-v {
+  color: azure;
+}
+
+.meta-v.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  border: 1px solid gainsboro;
+  padding: 1px 8px;
+  font-size: small;
+}

@@ -1,43 +1,35 @@
-let fotos = [];
+// Galeria = grilla de albumes. Trae los albumes de la API (incluye los
+// virtuales "Todas" y "Sin album") y cada tile lleva a album.html?album=<id>.
 
-// carga el json y genera la galeria
-fetch('js/json/galeria.json')
+const albumesDiv = document.getElementById('albumes');
+
+// Escapa texto para insertarlo seguro en HTML.
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  }[c]));
+}
+
+function tileAlbum(a) {
+  const href = `album.html?album=${encodeURIComponent(a.id)}`;
+  const cover = a.cover_url
+    ? `<img src="${esc(a.cover_url)}" alt="${esc(a.name)}" class="album-cover">`
+    : `<div class="album-cover album-cover--vacio"></div>`;
+  return `
+    <a class="album-tile" href="${href}">
+      ${cover}
+      <div class="album-caption">
+        <strong>${esc(a.name)}</strong>
+        <span class="album-count">${esc(a.count)} fotos</span>
+      </div>
+    </a>`;
+}
+
+fetch(`${API_BASE}/api/albums`)
   .then(res => res.json())
-  .then(data => {
-    fotos = data;        // guarda las fotos en la variable global
-    generarFiltros();    // genera las opciones del select
-    mostrarFotos('todos'); // muestra todas las fotos al cargar
+  .then(albumes => {
+    albumesDiv.innerHTML = albumes.map(tileAlbum).join('');
+  })
+  .catch(() => {
+    albumesDiv.innerHTML = '<p>No se pudieron cargar los albumes.</p>';
   });
-
-// genera las opciones del select a partir de los años únicos del json
-function generarFiltros() {
-  const select = document.getElementById('filtros');
-
-  // extrae los años únicos y los ordena
-  const anios = [...new Set(fotos.map(f => f.anio))].sort();
-
-  anios.forEach(anio => {
-    const option = document.createElement('option');
-    option.value = anio;
-    option.textContent = anio;
-    option.style.backgroundColor = 'black';
-    option.style.color = 'azure';
-    select.appendChild(option);
-  });
-
-  // escucha cambios en el select y filtra las fotos
-  select.addEventListener('change', e => mostrarFotos(e.target.value));
-}
-
-// filtra y muestra las fotos según el año seleccionado
-function mostrarFotos(filtro) {
-  const galeria = document.getElementById('galeria');
-
-  // si el filtro es 'todos' muestra todas, si no filtra por año
-  const resultado = filtro === 'todos' ? fotos : fotos.filter(f => f.anio == filtro);
-
-  // genera el html de las fotos y lo inserta en el div galeria
-  galeria.innerHTML = resultado.map(f => `
-    <img src="${f.src}" alt="${f.alt}" class="foto-galeria">
-  `).join('');
-}

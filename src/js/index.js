@@ -1,11 +1,23 @@
-fetch('js/json/galeria.json')
+// Tira de fotos al azar en la portada. Cada una lleva a su detalle por slug.
+
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  }[c]));
+}
+
+fetch(`${API_BASE}/api/photos/random`)
   .then(res => res.json())
   .then(data => {
-    // mezcla el array y toma los primeros 4
-    const random = data.sort(() => Math.random() - 0.5).slice(0, 4);
-
     const galeria = document.getElementById('galeria-index');
-    galeria.innerHTML = random.map(f => `
-      <img src="${f.src}" alt="${f.alt}" class="foto-galeria">
+    galeria.innerHTML = data.map(f => `
+      <a href="foto.html?slug=${encodeURIComponent(f.slug)}">
+        <img src="${esc(f.url)}" alt="${esc(f.title)}" class="foto-galeria">
+      </a>
     `).join('');
+  })
+  .catch(() => {
+    // si la API falla, no rompemos el resto de la página
+    const galeria = document.getElementById('galeria-index');
+    if (galeria) galeria.innerHTML = '';
   });
