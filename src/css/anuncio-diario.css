@@ -1,0 +1,121 @@
+/* Modal diario: ofrece ver un anuncio recompensado. Estilo brutalista del
+   diseño (borde negro grueso, monoespaciada, acento rojo). En pantallas
+   angostas se convierte en hoja inferior. */
+
+#anuncio-diario {
+  --acento: #E00000;
+  width: 500px;
+  max-width: calc(100% - 32px);
+  margin: auto;
+  padding: 28px;
+  background: #FFF;
+  color: #000;
+  border: 4px solid #000;
+  border-radius: 0;
+  font-family: ui-monospace, "Courier New", monospace;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+#anuncio-diario::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+#anuncio-diario .ad-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+#anuncio-diario h2 {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+#anuncio-diario h2 span {
+  color: var(--acento);
+}
+
+#anuncio-diario p {
+  margin: 14px 0 0;
+}
+
+#anuncio-diario .ad-nota {
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+#anuncio-diario button {
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  border: 2px solid #000;
+  border-radius: 0;
+  background: #FFF;
+  color: #000;
+  padding: 12px 18px;
+  min-height: 48px;
+}
+
+#anuncio-diario button:focus-visible {
+  outline: 3px solid var(--acento);
+  outline-offset: 2px;
+}
+
+#anuncio-diario .ad-cerrar {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+#anuncio-diario .ad-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+#anuncio-diario .ad-si {
+  background: var(--acento);
+  border-color: var(--acento);
+  color: #FFF;
+}
+
+#anuncio-diario button[disabled] {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+@media (max-width: 680px) {
+  #anuncio-diario {
+    width: 100%;
+    max-width: 100%;
+    margin: auto 0 0;
+    padding: 20px 16px 24px;
+    border: 0;
+    border-top: 4px solid #000;
+  }
+
+  #anuncio-diario h2 {
+    font-size: 26px;
+  }
+
+  #anuncio-diario .ad-acciones {
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 18px;
+  }
+
+  #anuncio-diario .ad-acciones button {
+    width: 100%;
+    min-height: 52px;
+  }
+}
