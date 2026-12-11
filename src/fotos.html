@@ -1,0 +1,74 @@
+<!-- javierfuenzam.com v3 (brutalista) -->
+<!-- WEB CONTAINS SOME AI WRITTEN CODE OR AI INSPIRED CODE -->
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fotos — Javier Fuenzalida</title>
+    <meta name="description" content="Lo que he fotografiado, casi todo en película.">
+    <meta name="theme-color" content="#000000">
+    <link rel="stylesheet" href="css/brutal.css">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <!-- PWA: aqui va <link rel="manifest" href="/manifest.webmanifest"> cuando exista (ver docs/integraciones.md) -->
+</head>
+
+<body>
+    <nav class="nav" aria-label="Principal">
+        <a href="index.html" class="nav__marca">javierfuenzam.com</a>
+        <div class="nav__links"><a href="index.html">perfil</a><a href="escritos.html">escritos</a><a href="fotos.html" aria-current="page">fotos</a><a href="ahora.html">ahora</a><a href="visitas.html"><span class="nav__largo">libro de </span>visitas</a></div>
+        <a href="index.html#suscribirse" class="nav__sus">suscribirse</a>
+    </nav>
+
+    <main class="contenedor">
+        <div class="migas"><a href="index.html">perfil</a> / fotos</div>
+        <header class="cabecera cabecera--partida">
+            <div style="flex: 1 1 520px">
+                <h1>Fotos<span class="cursor">_</span></h1>
+                <p class="bajada">Lo que he fotografiado, casi todo en película. <span id="total-texto">Ordenadas</span> por álbum y por etiqueta.</p>
+            </div>
+            <div class="botones">
+                <a id="ver-todas" href="album.html?album=all" class="btn">ver todas</a>
+                <a id="al-azar" href="album.html?album=all" class="btn-borde">una al azar ↻</a>
+            </div>
+        </header>
+
+        <section aria-labelledby="albumes-h" style="margin-top: 36px">
+            <h2 id="albumes-h" class="h-seccion" style="margin-bottom: 14px">ÁLBUMES</h2>
+            <div id="albumes"></div>
+            <div id="albumes-virtuales" class="albumes-virtuales" hidden></div>
+            <p id="albumes-estado" class="estado">Cargando álbumes…</p>
+        </section>
+
+        <div class="columnas columnas--48" style="margin-top: 48px">
+            <section class="col-principal" aria-labelledby="ultimas-h">
+                <div class="cab-seccion">
+                    <h2 id="ultimas-h">ÚLTIMAS SUBIDAS</h2><a href="album.html?album=all">ver todas →</a>
+                </div>
+                <div id="ultimas" class="grilla-cuadros"></div>
+            </section>
+            <aside class="col-lateral" style="flex-basis: 300px; gap: 16px">
+                <section class="caja" aria-labelledby="tags-h">
+                    <h2 id="tags-h" class="h-seccion" style="margin-bottom: 12px">ETIQUETAS</h2>
+                    <ul id="etiquetas" class="lista-limpia lista-conteo"></ul>
+                </section>
+                <p style="margin: 0; font-size: 14px">¿Te gustó alguna? Cuéntamelo en el <a href="visitas.html">libro
+                        de visitas</a>.</p>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="pie">
+        <span>Javier Fuenzalida Martínez — <a href="mailto:javierfuenzam@gmail.com">javierfuenzam@gmail.com</a></span>
+        <span>Hecho a mano. Algo de código con ayuda de LLMs, nada del arte.</span>
+        <a href="https://github.com/JavierFuenza/Web-Personal" rel="noopener">código abierto</a>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/comun.js"></script>
+    <script src="js/fotos.js"></script>
+    <script src="js/anuncio.js"></script>
+</body>
+
+</html>

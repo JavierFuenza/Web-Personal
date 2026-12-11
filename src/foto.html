@@ -1,37 +1,74 @@
-<!-- JAVIER FOTO (DETALLE) -->
-<!-- WEB CONTAINS SOME AI WRITTEN CODE OR AI INSPIRED CODE-->
-
+<!-- javierfuenzam.com v3 (brutalista) -->
+<!-- WEB CONTAINS SOME AI WRITTEN CODE OR AI INSPIRED CODE -->
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Foto JFM</title>
-    <link rel="stylesheet" href="css/style-galeria.css">
-    <link rel="stylesheet" href="css/style-foto.css">
+    <title>Foto — Fotos de Javier</title>
+    <meta name="description" content="Una foto de Javier Fuenzalida.">
+    <meta name="theme-color" content="#000000">
+    <link rel="stylesheet" href="css/brutal.css">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <!-- PWA: aqui va <link rel="manifest" href="/manifest.webmanifest"> cuando exista (ver docs/integraciones.md) -->
 </head>
 
 <body>
-    <div id="lang-switch">
-        <button>ES</button>
-        <button>EN</button>
-    </div>
-    <div id="page-wrapper">
-        <header>
-            <div class="izquierda">
-                <a href="#" id="volver"><strong>VOLVER ATRAS</strong></a>
-            </div>
-            <div class="derecha">
-                <p>FOTO</p>
-            </div>
-        </header>
+    <nav class="nav" aria-label="Principal">
+        <a href="index.html" class="nav__marca">javierfuenzam.com</a>
+        <div class="nav__links"><a href="index.html">perfil</a><a href="escritos.html">escritos</a><a href="fotos.html" aria-current="page">fotos</a><a href="ahora.html">ahora</a><a href="visitas.html"><span class="nav__largo">libro de </span>visitas</a></div>
+        <a href="index.html#suscribirse" class="nav__sus">suscribirse</a>
+    </nav>
 
-        <div id="detalle" class="foto-detalle"></div>
+    <main class="contenedor contenedor--ancho">
+        <div class="foto-arriba">
+            <span><a href="index.html">perfil</a> / <a href="fotos.html">fotos</a> / <a id="miga-album"
+                    href="album.html?album=all">todas</a> / <span id="miga-foto">foto</span></span>
+            <span class="atajos"><span id="posicion"></span>usa ← → para moverte, esc para volver</span>
+        </div>
 
-        <script src="js/config.js"></script>
-        <script src="js/foto.js"></script>
-    </div>
+        <div id="detalle" class="columnas" style="gap: 40px">
+            <figure class="col-principal">
+                <div class="foto-marco"><img id="foto" alt="" hidden></div>
+                <div class="foto-pasos">
+                    <a id="anterior" class="btn-borde" href="#" hidden>←</a>
+                    <span></span>
+                    <a id="siguiente" class="btn-borde" href="#" hidden>→</a>
+                </div>
+            </figure>
+            <aside class="foto-info col-lateral" style="flex-basis: 340px; gap: 0; font-size: 16px">
+                <h1 id="titulo">Cargando…</h1>
+                <p id="descripcion" class="desc" hidden></p>
+                <table class="tabla-datos"><tbody id="datos"></tbody></table>
+                <div id="etiquetas" style="margin-top: 18px; font-size: 15px" hidden></div>
+                <div class="foto-acciones">
+                    <a id="original" class="btn" href="#" rel="noopener" target="_blank">ver en tamaño original ↗</a>
+                    <button id="compartir" type="button" class="btn-borde">copiar enlace a esta foto</button>
+                    <p id="compartir-msg" class="mensaje-form" role="status" style="margin: 0"></p>
+                    <a href="visitas.html" style="padding: 6px 0">comentar en el libro de visitas</a>
+                </div>
+            </aside>
+        </div>
+
+        <section id="rollo-sec" aria-labelledby="rollo-h" style="margin-top: 48px" class="raya-arriba" hidden>
+            <div class="cab-seccion" style="margin-bottom: 12px">
+                <h2 id="rollo-h">MÁS DE ESTE ROLLO</h2><a id="rollo-todas" href="#">ver todas →</a>
+            </div>
+            <div id="rollo" class="rollo"></div>
+        </section>
+    </main>
+
+    <footer class="pie">
+        <span>Javier Fuenzalida Martínez — <a href="mailto:javierfuenzam@gmail.com">javierfuenzam@gmail.com</a></span>
+        <span>Hecho a mano. Algo de código con ayuda de LLMs, nada del arte.</span>
+        <a href="https://github.com/JavierFuenza/Web-Personal" rel="noopener">código abierto</a>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/comun.js"></script>
+    <script src="js/foto.js"></script>
+    <script src="js/anuncio.js"></script>
 </body>
 
 </html>

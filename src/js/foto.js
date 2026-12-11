@@ -1,65 +1,123 @@
-// Detalle de una foto. El slug viaja en el query string (foto.html?slug=<slug>);
-// el mismo archivo sirve cualquier foto pidiendo su JSON a la API.
+// Detalle de una foto: foto.html?slug=<slug>[&album=<id>]
+// Con anterior/siguiente dentro del album (teclas ← →, esc vuelve al album)
+// y una tira "mas de este rollo".
 
-const detalle = document.getElementById('detalle');
-const slug = new URLSearchParams(location.search).get('slug');
+(function () {
+  'use strict';
+  const { RUTAS, api, lista, esc, urlSegura, fechaMedia } = window.JFM;
+  const $ = id => document.getElementById(id);
 
-// "Volver atras" usa el historial si lo hay; si no, a la galeria.
-document.getElementById('volver').addEventListener('click', e => {
-  e.preventDefault();
-  if (history.length > 1) history.back();
-  else location.href = 'galeria.html';
-});
+  const params = new URLSearchParams(location.search);
+  const slug = params.get('slug');
+  let album = params.get('album');
+  let urlAlbum = 'fotos.html';
+  let anterior = null, siguiente = null;
 
-function esc(s) {
-  return String(s ?? '').replace(/[&<>"']/g, c => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
-  }[c]));
-}
+  const linkFoto = f => `foto.html?slug=${encodeURIComponent(f.slug)}&album=${encodeURIComponent(album)}`;
 
-// Una fila de metadato, solo si hay valor.
-function meta(etiqueta, valor) {
-  if (valor === null || valor === undefined || valor === '') return '';
-  return `<div class="meta-row"><span class="meta-k">${esc(etiqueta)}</span>
-    <span class="meta-v">${esc(valor)}</span></div>`;
-}
+  function fila(k, v) {
+    if (v === null || v === undefined || v === '') return '';
+    return `<tr><th scope="row">${esc(k)}</th><td>${v}</td></tr>`;
+  }
 
-function render(f) {
-  const dims = (f.width && f.height) ? `${f.width} x ${f.height}` : '';
-  const tags = (f.tags && f.tags.length)
-    ? f.tags.map(t => `<span class="tag">${esc(t)}</span>`).join(' ') : '';
+  function render(f) {
+    const titulo = f.title || 'Sin título';
+    document.title = `${titulo} — Fotos de Javier`;
+    $('titulo').innerHTML = `${esc(titulo)}<span class="cursor">_</span>`;
+    $('miga-foto').textContent = titulo.toLowerCase();
 
-  detalle.innerHTML = `
-    <div class="foto-detalle-img">
-      <img src="${esc(f.url)}" alt="${esc(f.title)}">
-    </div>
-    <div class="foto-detalle-info">
-      <h1>${esc(f.title || 'Sin titulo')}</h1>
-      ${f.description ? `<p class="desc">${esc(f.description)}</p>` : ''}
-      ${meta('Fecha', f.taken_at)}
-      ${meta('Tipo', f.is_analog ? 'Analogica' : 'Digital')}
-      ${meta('Camara', f.camera_model)}
-      ${meta('Pelicula', f.film_stock)}
-      ${meta('Dimensiones', dims)}
-      ${meta('Album', f.album_name)}
-      ${tags ? `<div class="meta-row"><span class="meta-k">Tags</span>
-        <span class="meta-v tags">${tags}</span></div>` : ''}
-    </div>`;
-}
+    const img = $('foto');
+    img.src = urlSegura(f.url);
+    img.alt = f.alt || f.description || titulo;
+    if (f.width && f.height) img.style.aspectRatio = `${f.width} / ${f.height}`;
+    img.hidden = false;
 
-if (!slug) {
-  detalle.innerHTML = '<p>Falta el identificador de la foto.</p>';
-} else {
-  fetch(`${API_BASE}/api/entries/by-slug/${encodeURIComponent(slug)}`)
-    .then(res => {
-      if (res.status === 404) throw new Error('notfound');
-      if (!res.ok) throw new Error('error');
-      return res.json();
-    })
-    .then(render)
-    .catch(err => {
-      detalle.innerHTML = err.message === 'notfound'
-        ? '<p>Esta foto no existe o no esta publicada.</p>'
-        : '<p>No se pudo cargar la foto.</p>';
-    });
-}
+    if (f.description) { $('descripcion').textContent = f.description; $('descripcion').hidden = false; }
+
+    if (album == null) album = f.album_id != null ? String(f.album_id) : 'all';
+    urlAlbum = `album.html?album=${encodeURIComponent(album)}`;
+    const nombreAlbum = album === 'all' ? 'todas' : (f.album_name || 'álbum');
+    $('miga-album').href = urlAlbum;
+    $('miga-album').textContent = nombreAlbum.toLowerCase();
+
+    const albumLink = f.album_name
+      ? `<a href="album.html?album=${encodeURIComponent(f.album_id ?? 'all')}">${esc(f.album_name)}</a>` : '';
+    $('datos').innerHTML = [
+      fila('tomada', esc(fechaMedia(f.taken_at))),
+      fila('cámara', esc(f.camera_model)),
+      fila('película', esc(f.film_stock)),
+      fila('tipo', f.is_analog == null ? '' : (f.is_analog ? 'analógica' : 'digital')),
+      fila('tamaño', (f.width && f.height) ? `${esc(f.width)} × ${esc(f.height)} px` : ''),
+      fila('álbum', albumLink),
+    ].join('');
+
+    if (f.tags && f.tags.length) {
+      $('etiquetas').innerHTML = '<strong>etiquetas:</strong> ' + f.tags.map(t => {
+        const n = typeof t === 'string' ? t : t.name;
+        return `<a href="album.html?album=all&tag=${encodeURIComponent(n)}">${esc(n)}</a>`;
+      }).join(', ');
+      $('etiquetas').hidden = false;
+    }
+
+    $('original').href = urlSegura(f.original_url || f.url) || '#';
+  }
+
+  // Vecinos dentro del album para anterior/siguiente y la tira.
+  async function vecinos() {
+    let fotos = [];
+    try { fotos = lista(await api(`${RUTAS.fotos}?album=${encodeURIComponent(album)}&limit=200&offset=0`)); }
+    catch { return; }
+    const i = fotos.findIndex(x => x.slug === slug);
+    if (i < 0) return;
+
+    anterior = fotos[i - 1] || null;
+    siguiente = fotos[i + 1] || null;
+    if (anterior) { $('anterior').href = linkFoto(anterior); $('anterior').textContent = `← ${anterior.title || 'anterior'}`; $('anterior').hidden = false; }
+    if (siguiente) { $('siguiente').href = linkFoto(siguiente); $('siguiente').textContent = `${siguiente.title || 'siguiente'} →`; $('siguiente').hidden = false; }
+    $('posicion').textContent = `foto ${i + 1} de ${fotos.length}${fotos.length === 200 ? '+' : ''} · `;
+
+    const desde = Math.max(0, Math.min(i - 3, fotos.length - 8));
+    $('rollo').innerHTML = fotos.slice(desde, desde + 8).map(x => {
+      const actual = x.slug === slug;
+      return `<a href="${linkFoto(x)}"${actual ? ' aria-current="true"' : ''}><img src="${esc(urlSegura(x.url))}" alt="${esc(x.title)}${actual ? ' (esta foto)' : ''}" loading="lazy"></a>`;
+    }).join('');
+    $('rollo-todas').href = urlAlbum;
+    $('rollo-todas').textContent = `ver las ${fotos.length} →`;
+    $('rollo-sec').hidden = false;
+  }
+
+  // Teclado: ← → y esc (si no se esta escribiendo en un campo).
+  document.addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+    if (e.key === 'ArrowLeft' && anterior) location.href = linkFoto(anterior);
+    else if (e.key === 'ArrowRight' && siguiente) location.href = linkFoto(siguiente);
+    else if (e.key === 'Escape') location.href = urlAlbum;
+  });
+
+  // Compartir: en el telefono usa la hoja nativa; si no, copia el enlace.
+  const botonCompartir = $('compartir');
+  if (navigator.share && matchMedia('(pointer: coarse)').matches) botonCompartir.textContent = 'compartir esta foto';
+  botonCompartir.addEventListener('click', async () => {
+    const url = `${location.origin}${location.pathname}?slug=${encodeURIComponent(slug)}`;
+    try {
+      if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+        await navigator.share({ title: document.title, url });
+      } else {
+        await navigator.clipboard.writeText(url);
+        window.JFM.mensaje($('compartir-msg'), 'Enlace copiado.', 'ok');
+      }
+    } catch { /* el usuario cancelo */ }
+  });
+
+  function error(msg) {
+    $('titulo').textContent = msg;
+    $('miga-foto').textContent = '—';
+    document.querySelector('.foto-acciones').hidden = true;
+  }
+
+  if (!slug) { error('Falta el identificador de la foto.'); return; }
+
+  api(RUTAS.fotoPorSlug(slug))
+    .then(f => { render(f); vecinos(); })
+    .catch(err => error(err.status === 404 ? 'Esta foto no existe o no está publicada.' : 'No se pudo cargar la foto.'));
+})();
