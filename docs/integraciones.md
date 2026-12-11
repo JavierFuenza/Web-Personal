@@ -44,9 +44,8 @@ Ahí va el modal; debe montarse como hijo de `<body>` y usar las clases de
 
 ## App para publicar (PWA)
 
-Cada página tiene en `<head>` un comentario donde va
-`<link rel="manifest" href="/manifest.webmanifest">`. El service worker se
-registra desde `comun.js` o desde un script propio de la app.
+No vive en este sitio: está en el host del CMS, en `/app/`, con su propio
+manifest y detrás de Access. Este sitio no enlaza ningún manifest.
 
 ## Página /ahora
 
