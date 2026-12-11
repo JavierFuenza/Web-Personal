@@ -14,7 +14,7 @@
     filtrosFotos: '/api/photos/filters',
     fotoPorSlug: slug => `/api/entries/by-slug/${encodeURIComponent(slug)}`,
     escritos: '/api/posts',
-    escritoPorSlug: slug => `/api/posts/${encodeURIComponent(slug)}`,
+    escritoPorSlug: slug => `/api/entries/by-slug/${encodeURIComponent(slug)}`,
     notas: '/api/notes',
     ahora: '/api/ahora',
     libroVisitas: '/api/guestbook',

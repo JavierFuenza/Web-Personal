@@ -13,15 +13,13 @@ en `API_BASE` (`src/js/config.js`) y todas las rutas están en
 | `GET /api/photos/random` | fotos ("una al azar") | `slug` |
 | `GET /api/photos/filters?album` | fotos, álbum | `tags[{name,count}]`, `camera_models`, `film_stocks`, `is_analog`, `dates{min,max}` |
 | `GET /api/entries/by-slug/:slug` | foto | `title`, `url`, `description`, `taken_at`, `camera_model`, `film_stock`, `is_analog`, `width`, `height`, `album_id`, `album_name`, `tags`; opcional `original_url` |
+| `GET /api/entries/by-slug/:slug` (escrito) | escrito | `title`, `body` (markdown), `published_at`, `description`, `tags` |
 | `GET /api/posts?limit` | portada, escritos, escrito | `slug`, `title`; opcionales `published_at`, `excerpt`, `tags`, `reading_time` |
 
 ## Rutas que el sitio ya llama pero faltan en el Worker
 
 Mientras no existan, cada página muestra un aviso amable o cae a lo anterior.
 
-- `GET /api/posts/:slug` → el escrito con su cuerpo en `html`/`content_html`
-  (se limpia con lista blanca) o `markdown`/`content`/`body`. Si falla, el
-  escrito enlaza a `blog.javierfuenzam.com/<slug>`.
 - **Libro de visitas** (`src/js/visitas.js`):
   - `GET /api/guestbook?page=N&limit=20` → `{ items: [{ id, name, website, website_label, message, reply, created_at }], page, pages, total }`, solo firmas aprobadas, de la más nueva a la más antigua. Cada firma tiene ancla `#firma-{id}`.
   - `POST /api/guestbook` ← `{ name, website, message, human, company }`. `human` es la respuesta a "tres más cuatro"; `company` es la trampa y va vacía. Responde `{ ok, message }`; con error 400/429 `{ ok: false, error: 'name'|'website'|'message'|'human'|'rate_limit', message }` y el sitio muestra `message` y enfoca el campo.
