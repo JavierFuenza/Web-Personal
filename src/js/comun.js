@@ -16,7 +16,7 @@
     escritos: '/api/posts',
     escritoPorSlug: slug => `/api/posts/${encodeURIComponent(slug)}`,
     notas: '/api/notes',
-    ahora: '/api/now',
+    ahora: '/api/ahora',
     libroVisitas: '/api/guestbook',
     suscribir: '/api/newsletter/subscribe',
   };
@@ -117,7 +117,8 @@
   // --- newsletter ---------------------------------------------------------
   // Cualquier <form data-newsletter> con un input[type=email] se conecta solo.
   // El hilo del newsletter (Cloudflare Email Service) implementa el endpoint
-  // POST /api/newsletter/subscribe { email, origen } en el Worker.
+  // POST /api/newsletter/subscribe { email, company } -> { ok, message }.
+  // company es un campo trampa para bots y va vacio.
 
   function conectarNewsletter(form) {
     const input = form.querySelector('input[type="email"]');
@@ -134,10 +135,11 @@
       if (boton) boton.disabled = true;
       mensaje(salida, 'Enviando…');
       try {
-        await postJSON(RUTAS.suscribir, { email, origen: location.pathname });
+        const r = await postJSON(RUTAS.suscribir, { email, company: '' });
         form.reset();
-        mensaje(salida, 'Listo. Revisa tu correo para confirmar la suscripción.', 'ok');
+        mensaje(salida, (r && r.message) || 'Listo. Revisa tu correo para confirmar la suscripción.', 'ok');
       } catch (err) {
+        if (err.datos && err.datos.message) return mensaje(salida, err.datos.message, 'error');
         mensaje(salida, err.status === 404
           ? 'Las suscripciones todavía no están abiertas. Vuelve pronto.'
           : 'No se pudo suscribir ahora. Intenta de nuevo en un rato.', 'error');

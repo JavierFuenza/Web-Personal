@@ -4,7 +4,7 @@
 
 (function () {
   'use strict';
-  const { RUTAS, api, lista, esc, urlSegura, fechaCorta, mesAnio } = window.JFM;
+  const { RUTAS, api, lista, esc, urlSegura, fechaCorta, fechaMedia, mesAnio } = window.JFM;
 
   const cont = document.getElementById('bitacora');
   const estado = document.getElementById('bitacora-estado');
@@ -83,9 +83,12 @@
 
   function htmlNota(n) {
     return `
-      <article class="entrada" data-tipo="nota">
+      <article class="entrada" data-tipo="nota"${n.id != null ? ` id="nota-${esc(n.id)}"` : ''}>
         <div class="entrada__meta"><time>${esc(fechaCorta(fechaDe(n)))}</time><br>— nota</div>
-        <p class="entrada__cuerpo entrada__nota">${esc(n.text || n.body || n.content)}</p>
+        <div class="entrada__cuerpo">
+          <p class="entrada__nota" style="white-space: pre-line">${esc(n.body || n.text || n.content)}</p>
+          ${urlSegura(n.url) ? `<img src="${esc(urlSegura(n.url))}" alt="" loading="lazy" style="display: block; width: 100%; max-width: 620px; height: auto; margin-top: 12px; border: 2px solid #000"${n.width && n.height ? ` width="${esc(n.width)}" height="${esc(n.height)}"` : ''}>` : ''}
+        </div>
       </article>`;
   }
 
@@ -129,6 +132,14 @@
 
   pestanas.forEach(b => b.addEventListener('click', () => filtrar(b.dataset.filtro)));
 
+  // AHORA corto: si la app ya publico lineas, reemplazan al texto de respaldo.
+  api(RUTAS.ahora).then(d => {
+    const lineas = (d && d.lines || []).filter(Boolean);
+    if (!lineas.length) return;
+    document.querySelector('.ahora-corto ul').innerHTML = lineas.map(l => `<li>${esc(l)}</li>`).join('');
+    if (d.updated_at) document.querySelector('[data-ahora-fecha]').textContent = `actualizado ${fechaMedia(d.updated_at)}`;
+  }).catch(() => {});
+
   // --- datos ----------------------------------------------------------------
 
   const pedir = ruta => api(ruta).then(d => lista(d)).catch(() => null);
@@ -136,7 +147,7 @@
   Promise.all([
     pedir(`${RUTAS.escritos}?limit=10`),
     pedir(`${RUTAS.fotos}?album=all&limit=24&offset=0`),
-    pedir(`${RUTAS.notas}?limit=10`), // aun no existe: la app de publicar la agrega
+    pedir(`${RUTAS.notas}?limit=10&offset=0`), // las publica la app (vacio hasta el deploy)
   ]).then(([posts, fotos, notas]) => {
     const items = [
       ...itemsEscritos(posts || []),
@@ -149,6 +160,7 @@
     }
     estado.textContent = '';
     render(items);
+    if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
 
     if (posts && posts.length) {
       document.getElementById('leer-ultimo').href = `escrito.html?slug=${encodeURIComponent(posts[0].slug)}`;

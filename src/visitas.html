@@ -48,13 +48,13 @@
                 </div>
                 <div class="campo">
                     <label for="humano">¿cuánto es tres más cuatro? <span>(contra el spam)</span></label>
-                    <input id="humano" name="captcha" class="input input--corto" type="text" inputmode="numeric"
+                    <input id="humano" name="human" class="input input--corto" type="text" inputmode="numeric"
                         autocomplete="off" required>
                 </div>
                 <!-- trampa para bots: las personas no ven este campo -->
                 <div class="trampa" aria-hidden="true">
-                    <label for="web2">no llenar</label>
-                    <input id="web2" name="url_extra" type="text" tabindex="-1" autocomplete="off">
+                    <label for="empresa">no llenar</label>
+                    <input id="empresa" name="company" type="text" tabindex="-1" autocomplete="off">
                 </div>
                 <button type="submit" class="btn" style="min-height: 48px">firmar el libro →</button>
                 <p id="firmar-msg" class="mensaje-form" role="status" style="margin: 0"></p>

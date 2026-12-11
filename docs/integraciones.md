@@ -23,14 +23,17 @@ Mientras no existan, cada página muestra un aviso amable o cae a lo anterior.
   (se limpia con lista blanca) o `markdown`/`content`/`body`. Si falla, el
   escrito enlaza a `blog.javierfuenzam.com/<slug>`.
 - **Libro de visitas** (`src/js/visitas.js`):
-  - `GET /api/guestbook?page=N` → `{ entries: [{ name, website, message, created_at, reply }], page, pages }`, solo firmas aprobadas, de la más nueva a la más antigua.
-  - `POST /api/guestbook` ← `{ name, website, message, captcha, url_extra }`. `captcha` debe ser `7`; `url_extra` es un campo trampa y debe venir vacío. Responde 201 y la firma queda pendiente de moderación; 429 si hay demasiadas seguidas.
+  - `GET /api/guestbook?page=N&limit=20` → `{ items: [{ id, name, website, website_label, message, reply, created_at }], page, pages, total }`, solo firmas aprobadas, de la más nueva a la más antigua. Cada firma tiene ancla `#firma-{id}`.
+  - `POST /api/guestbook` ← `{ name, website, message, human, company }`. `human` es la respuesta a "tres más cuatro"; `company` es la trampa y va vacía. Responde `{ ok, message }`; con error 400/429 `{ ok: false, error: 'name'|'website'|'message'|'human'|'rate_limit', message }` y el sitio muestra `message` y enfoca el campo.
   - Si el GET falla, la página enlaza al libro antiguo de atabook.
 - **Newsletter** (`src/js/comun.js`): cualquier `<form data-newsletter>` hace
-  `POST /api/newsletter/subscribe` ← `{ email, origen }`. Mensajes: 2xx "revisa
-  tu correo para confirmar", 404 "todavía no están abiertas", otro error genérico.
-- `GET /api/notes?limit` → `[{ text, created_at }]`: notas cortas de la bitácora
-  de la portada (pestaña "— Notas"), pensadas para publicarse desde la app.
+  `POST /api/newsletter/subscribe` ← `{ email, company }` (trampa vacía) → `{ ok, message }`;
+  el sitio muestra `message`.
+- `GET /api/ahora` → `{ lines: [string], updated_at }`: si trae líneas, reemplazan
+  la lista AHORA de la portada (si viene vacío queda el texto fijo).
+- `GET /api/notes?limit&offset` → `[{ id, body, url, width, height, published_at }]`: notas cortas de la bitácora
+  de la portada (pestaña "— Notas"), pensadas para publicarse desde la app. Cada nota tiene ancla
+  `#nota-{id}` en la portada.
 - `feed.xml` (RSS): los enlaces "RSS" apuntan a `/feed.xml`, que aún no existe.
 
 ## Anuncio diario (Google Ad Manager)
@@ -49,3 +52,8 @@ registra desde `comun.js` o desde un script propio de la app.
 
 `src/ahora.html` es contenido estático: se edita a mano. La fecha de
 "actualizado" está oculta (`hidden`) hasta que se ponga una real.
+
+## Enlaces que usa el correo del newsletter
+
+Escritos: `/escrito.html?slug={slug}` · fotos: `/foto.html?slug=` · álbumes:
+`/album.html?album=` · libro de visitas: `/visitas.html` · notas: `/#nota-{id}`.

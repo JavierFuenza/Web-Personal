@@ -1,10 +1,10 @@
 // Libro de visitas propio (reemplaza el iframe de atabook).
 // Contrato con el Worker (lo implementa el hilo del backend del libro):
-//   GET  /api/guestbook?page=N  -> { entries: [{ id, name, website, message,
-//                                    created_at, reply }], page, pages }
-//                                  (solo firmas aprobadas)
-//   POST /api/guestbook         <- { name, website, message, captcha, url_extra }
-//                               -> 201 { ok: true }  (queda pendiente de moderacion)
+//   GET  /api/guestbook?page=N&limit=20 -> { items: [{ id, name, website,
+//          website_label, message, reply, created_at }], page, pages, total }
+//   POST /api/guestbook <- { name, website, message, human, company }
+//          -> { ok: true, message } | 400/429 { ok: false, error, message }
+//   human = respuesta a "tres mas cuatro"; company = trampa, va vacia.
 // Ver docs/integraciones.md.
 
 (function () {
@@ -23,9 +23,9 @@
 
   function firma(e) {
     const web = urlSegura(e.website);
-    const sitio = web ? ` · <a href="${esc(web)}" rel="nofollow ugc noopener">${esc(dominio(web))}</a>` : '';
+    const sitio = web ? ` · <a href="${esc(web)}" rel="nofollow ugc noopener">${esc(e.website_label || dominio(web))}</a>` : '';
     return `
-      <article class="firma">
+      <article class="firma" id="firma-${esc(e.id)}">
         <div class="firma__cab"><span><strong>${esc(e.name)}</strong>${sitio}</span><time datetime="${esc(e.created_at)}">${esc(fechaMedia(e.created_at))}</time></div>
         <p class="firma__msg">${esc(e.message)}</p>
         ${e.reply ? `<div class="firma__resp"><strong>Javier responde:</strong> ${esc(e.reply)}</div>` : ''}
@@ -33,7 +33,7 @@
   }
 
   function cargar() {
-    api(`${RUTAS.libroVisitas}?page=${pagina}`).then(d => {
+    api(`${RUTAS.libroVisitas}?page=${pagina}&limit=20`).then(d => {
       const firmas = lista(d, 'entries');
       const paginas = (d && d.pages) || 1;
       $('lista-firmas').innerHTML = firmas.map(firma).join('');
@@ -67,17 +67,20 @@
     if (!datos.name) { mensaje(salida, 'Falta tu nombre.', 'error'); return $('nombre').focus(); }
     if (!datos.message) { mensaje(salida, 'Falta el mensaje.', 'error'); return texto.focus(); }
     if (datos.website && !urlSegura(datos.website)) { mensaje(salida, 'La página web tiene que empezar con https://', 'error'); return $('sitio').focus(); }
-    if (String(datos.captcha).trim() !== '7') { mensaje(salida, 'Revisa la suma: tres más cuatro.', 'error'); return $('humano').focus(); }
+    if (String(datos.human).trim() !== '7') { mensaje(salida, 'Revisa la suma: tres más cuatro.', 'error'); return $('humano').focus(); }
 
     const boton = form.querySelector('button[type="submit"]');
     boton.disabled = true;
     mensaje(salida, 'Enviando…');
     try {
-      await postJSON(RUTAS.libroVisitas, datos);
+      const r = await postJSON(RUTAS.libroVisitas, datos);
       form.reset();
       $('contador').textContent = '0';
-      mensaje(salida, '¡Gracias por firmar! Tu mensaje aparece apenas lo lea.', 'ok');
+      mensaje(salida, (r && r.message) || '¡Gracias por firmar! Tu mensaje aparece apenas lo lea.', 'ok');
     } catch (err) {
+      const campo = { name: 'nombre', website: 'sitio', message: 'mensaje', human: 'humano' }[err.datos && err.datos.error];
+      if (campo) $(campo).focus();
+      if (err.datos && err.datos.message) return mensaje(salida, err.datos.message, 'error');
       mensaje(salida, err.status === 429
         ? 'Demasiadas firmas seguidas. Intenta en un rato.'
         : (err.status === 404 ? 'El libro nuevo todavía no está abierto. Vuelve pronto.' : 'No se pudo enviar. Intenta de nuevo en un rato.'), 'error');
