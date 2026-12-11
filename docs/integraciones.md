@@ -1,0 +1,56 @@
+# Puntos de conexión del sitio (v3 brutalista)
+
+El sitio es HTML/CSS/JS estático en `src/`, sin build. Todo habla con el Worker
+en `API_BASE` (`src/js/config.js`) y todas las rutas están en
+`window.JFM.RUTAS` (`src/js/comun.js`). Si una ruta cambia, se cambia solo ahí.
+
+## Rutas que ya usa el sitio (existen hoy)
+
+| Ruta | Página | Campos que se leen |
+|---|---|---|
+| `GET /api/albums` | fotos, álbum | `id`, `name`, `count`, `cover_url`; opcionales `camera_model`, `film_stock`, `taken_at`, `created_at` |
+| `GET /api/photos?album&tags&camera_model&film_stock&is_analog&date_from&date_to&limit&offset` | portada, fotos, álbum, foto | `slug`, `url`, `title`; opcionales `album_id`, `album_name`, `created_at` (agrupa la bitácora por día) |
+| `GET /api/photos/random` | fotos ("una al azar") | `slug` |
+| `GET /api/photos/filters?album` | fotos, álbum | `tags[{name,count}]`, `camera_models`, `film_stocks`, `is_analog`, `dates{min,max}` |
+| `GET /api/entries/by-slug/:slug` | foto | `title`, `url`, `description`, `taken_at`, `camera_model`, `film_stock`, `is_analog`, `width`, `height`, `album_id`, `album_name`, `tags`; opcional `original_url` |
+| `GET /api/entries/by-slug/:slug` (escrito) | escrito | `title`, `body` (markdown), `published_at`, `description`, `tags` |
+| `GET /api/posts?limit` | portada, escritos, escrito | `slug`, `title`; opcionales `published_at`, `excerpt`, `tags`, `reading_time` |
+
+## Rutas que el sitio ya llama pero faltan en el Worker
+
+Mientras no existan, cada página muestra un aviso amable o cae a lo anterior.
+
+- **Libro de visitas** (`src/js/visitas.js`):
+  - `GET /api/guestbook?page=N&limit=20` → `{ items: [{ id, name, website, website_label, message, reply, created_at }], page, pages, total }`, solo firmas aprobadas, de la más nueva a la más antigua. Cada firma tiene ancla `#firma-{id}`.
+  - `POST /api/guestbook` ← `{ name, website, message, human, company }`. `human` es la respuesta a "tres más cuatro"; `company` es la trampa y va vacía. Responde `{ ok, message }`; con error 400/429 `{ ok: false, error: 'name'|'website'|'message'|'human'|'rate_limit', message }` y el sitio muestra `message` y enfoca el campo.
+  - Si el GET falla, la página enlaza al libro antiguo de atabook.
+- **Newsletter** (`src/js/comun.js`): cualquier `<form data-newsletter>` hace
+  `POST /api/newsletter/subscribe` ← `{ email, company }` (trampa vacía) → `{ ok, message }`;
+  el sitio muestra `message`.
+- `GET /api/ahora` → `{ lines: [string], updated_at }`: si trae líneas, reemplazan
+  la lista AHORA de la portada (si viene vacío queda el texto fijo).
+- `GET /api/notes?limit&offset` → `[{ id, body, url, width, height, published_at }]`: notas cortas de la bitácora
+  de la portada (pestaña "— Notas"), pensadas para publicarse desde la app. Cada nota tiene ancla
+  `#nota-{id}` en la portada.
+- `feed.xml` (RSS): los enlaces "RSS" apuntan a `/feed.xml`, que aún no existe.
+
+## Anuncio diario (Google Ad Manager)
+
+`src/js/anuncio.js` se carga al final de todas las páginas y hoy está vacío.
+Ahí va el modal; debe montarse como hijo de `<body>` y usar las clases de
+`src/css/brutal.css`.
+
+## App para publicar (PWA)
+
+No vive en este sitio: está en el host del CMS, en `/app/`, con su propio
+manifest y detrás de Access. Este sitio no enlaza ningún manifest.
+
+## Página /ahora
+
+`src/ahora.html` es contenido estático: se edita a mano. La fecha de
+"actualizado" está oculta (`hidden`) hasta que se ponga una real.
+
+## Enlaces que usa el correo del newsletter
+
+Escritos: `/escrito.html?slug={slug}` · fotos: `/foto.html?slug=` · álbumes:
+`/album.html?album=` · libro de visitas: `/visitas.html` · notas: `/#nota-{id}`.

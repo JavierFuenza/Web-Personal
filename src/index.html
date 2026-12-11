@@ -1,107 +1,158 @@
-<!-- JAVIER WEB VERSION 2  -->
-<!-- WEB CONTAINS SOME AI WRITTEN CODE OR AI INSPIRED CODE-->
-
+<!-- javierfuenzam.com v3 (brutalista) -->
+<!-- WEB CONTAINS SOME AI WRITTEN CODE OR AI INSPIRED CODE -->
 <!DOCTYPE html>
 <html lang="es">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JavierFM</title>
-    <link rel="stylesheet" href="css/style.css">
+    <title>Javier Fuenzalida Martínez</title>
+    <meta name="description" content="Escritos, fotos y en qué anda Javier Fuenzalida. Sin redes sociales de por medio.">
+    <meta name="theme-color" content="#000000">
+    <link rel="stylesheet" href="css/brutal.css">
     <link rel="icon" href="/favicon.ico" type="image/x-icon">
 </head>
 
 <body>
-    <!--
-    <div id="lang-switch">
-        <button>ES</button>
-        <button>EN</button>
-    </div>
-    -->
-    <div id="page-wrapper">
-        <header>
-            <h1>┆.𖥔 ݁ ˖ ๋࣭ ⭑˚₊⊹ ࣪ ˖ BIENVENIDO A MI ESPACIO EN LA WEB ˖ ࣪ ⊹₊˚⭑ ๋࣭ ˖ ݁ 𖥔.┆</h1>
-        </header>
-        <div id="content-grid">
-            <div>
-                <h2>YO</h2>
-                <img src="img/2023_AUTORRETRATO ESPEJO ANALOGA BLANCO Y NEGRO.JPG"
-                    alt="Autoretrato en blanco y negro tomado con una camara analoga en un espejo" class="foto-perfil">
-                <br>
-                <strong>(Javier Fuenzalida Martinez(Serchi(<i>Sir. Chi</i>)))</strong>
-            </div>
-            <div>
-                <h2> KE ESTOY HACIENDO </h2>
-                <ul>
-                    <li>Trabjando en proyecto Aguas Trasparentes (DUOC + DGA)</li>
-                    <li>Haciendo esta pagina</li>
-                    <li>Aprendiendo de temas variados</li>
-                    <li>LEYENDO: Breve Historia de la Filosofia - Humberto Giannini</li>
-                </ul>
-            </div>
-            <div>
-                <h2>INFO SOBRE MI</h2>
-                <p>Soy un ser humano que le encanta la creatividad y siente pasion por aprender y hacer diferentes
-                    tipos de cosas, mi profesion es Ingeniero Informatico, pero eso no es suficiente para definirme.
-                </p>
-                <br>
-                <ul>
-                    <strong>Algunos de mis gustos son:</strong>
-                    <li>Programacion</li>
-                    <li>Musica (escuchar, mezclar y hacer)</li>
-                    <li>Arte</li>
-                    <li>Fotografia</li>
-                    <li>Esoterismo</li>
-                    <li>Cualquier cosa que involucre creatividad</li>
-                    <li>Ciencia de datos e IA</li>
-                    <li>Cine</li>
-                    <li>Computacion en general</li>
-                </ul>
-                <br>
-                <p>Hice esta pagina web como una forma de alejarme de las redes sociales, que creo le han causado un
-                    gran daño a la sociedad moderna. El internet deberia ser un espacio libre, donde uno pueda
-                    decidir lo que quiere ver y como se quiere presentar ante los demas. Llevo algunos meses sin
-                    redes sociales y creo que ha sido una de las grandes deciciones de mi vida. Veremos si en algun
-                    minuto siento alguna presion social por volver (no creo).</p>
-                <br>
-                <p>Algunos elementos de esta pagina web los hice apoyado por Modelos de lenguaje largos (LLM, IA, IA
-                    generativa) (principalmente codigo, nada relacionado con arte) si tienes algun problema con eso,
-                    lo lamento por ti.</p>
-            </div>
-            <div>
-                <a href="galeria.html">
-                    <h2>GALERIA</h2>
-                </a>
-                <br>
-                <div id="galeria-index" class="galeria"></div>
+    <nav class="nav" aria-label="Principal">
+        <a href="index.html" class="nav__marca">javierfuenzam.com</a>
+        <div class="nav__links"><a href="index.html" aria-current="page">perfil</a><a href="escritos.html">escritos</a><a href="fotos.html">fotos</a><a href="ahora.html">ahora</a><a href="visitas.html"><span class="nav__largo">libro de </span>visitas</a></div>
+        <a href="#suscribirse" class="nav__sus">suscribirse</a>
+    </nav>
 
-            </div>
-            <div>
-                <h2>BLOG</h2>
-                <div id="blog-teaser"></div>
-            </div>
-            <div>
-                <h2>MIS PROYECTOS / OTRAS PAGINAS</h2>
-            </div>
-            <div>
-                <h2>DEJA TU SALUDO O MENSAJE</h2>
-                <iframe src="https://javierfuenzam.atabook.org/" frameborder="0" class="guestbook"></iframe>
-            </div>
+    <div class="contenedor columnas columnas--48">
 
-        </div>
-        <br>
+        <main class="col-principal">
+
+            <header class="h-card">
+                <img class="h-card__foto u-photo" src="img/2023_AUTORRETRATO ESPEJO ANALOGA BLANCO Y NEGRO.JPG"
+                    alt="Autorretrato analógico de Javier en un espejo">
+                <div class="h-card__texto">
+                    <h1 class="p-name">Javier Fuenzalida Martínez<span class="cursor">_</span></h1>
+                    <div class="h-card__alias">@serchi · Sir. Chi · ingeniero informático</div>
+                    <p class="h-card__nota p-note">Me encanta la creatividad y aprender a hacer cosas distintas. Aquí
+                        publico lo que escribo, las fotos que revelo y en qué ando, <mark>sin redes sociales de por
+                        medio.</mark></p>
+                    <div class="botones">
+                        <a id="leer-ultimo" href="escritos.html" class="btn">leer lo último →</a>
+                        <a href="visitas.html" class="btn-borde">firmar el libro de visitas</a>
+                        <a href="mailto:javierfuenzam@gmail.com" class="enlace-suelto">escribirme</a>
+                    </div>
+                </div>
+            </header>
+
+            <section class="ahora-corto" aria-labelledby="ahora-h">
+                <div class="ahora-corto__cab">
+                    <h2 id="ahora-h">AHORA <span>— <span data-ahora-fecha>lo que estoy haciendo</span></span></h2>
+                    <a href="ahora.html">ver la página /ahora →</a>
+                </div>
+                <ul>
+                    <li>Trabajando en <strong>Aguas Transparentes</strong> (DUOC + DGA).</li>
+                    <li>Leyendo <em>Breve historia de la filosofía</em>, de Humberto Giannini.</li>
+                    <li>Haciendo esta página, y aprendiendo de temas variados.</li>
+                </ul>
+            </section>
+
+            <article class="fijado">
+                <div><strong class="cursor">* fijado</strong> · léelo primero</div>
+                <h2>Por qué no estoy en redes sociales.</h2>
+                <p>Hice esta página como una forma de alejarme de las redes sociales, que creo le han causado un gran
+                    daño a la sociedad moderna. Internet debería ser un espacio libre, donde uno pueda decidir lo que
+                    quiere ver y cómo se quiere presentar ante los demás.</p>
+                <p>Llevo algunos meses sin redes y creo que ha sido una de las grandes decisiones de mi vida. Veremos
+                    si en algún minuto siento presión social por volver <mark>(no creo)</mark>.</p>
+            </article>
+
+            <!-- Bitacora: escritos + fotos + notas mezclados por fecha (js/portada.js) -->
+            <div class="pestanas" role="tablist" aria-label="Filtrar la bitácora">
+                <button class="pestana" role="tab" aria-selected="true" data-filtro="todo">Todo</button>
+                <button class="pestana" role="tab" aria-selected="false" data-filtro="escrito">§ Escritos</button>
+                <button class="pestana" role="tab" aria-selected="false" data-filtro="fotos">▣ Fotos</button>
+                <button class="pestana" role="tab" aria-selected="false" data-filtro="nota">— Notas</button>
+            </div>
+            <div id="bitacora" role="tabpanel" aria-live="polite"></div>
+            <p id="bitacora-estado" class="estado">Cargando la bitácora…</p>
+
+            <section class="final">
+                <h2>Llegaste al final.</h2>
+                <p>Aquí no hay scroll infinito. Si te gustó algo, firma el libro de visitas o suscríbete para que te
+                    avise cuando publique algo.</p>
+                <div class="botones">
+                    <a href="visitas.html" class="btn-acento">firmar el libro de visitas</a>
+                    <a href="#suscribirse" class="btn-borde btn-borde--claro">suscribirme por correo</a>
+                    <a href="escritos.html" class="enlace-suelto">ver el archivo completo</a>
+                </div>
+            </section>
+        </main>
+
+        <aside class="col-lateral">
+            <section id="suscribirse" class="caja caja--negra" aria-labelledby="sus-h">
+                <h2 id="sus-h" class="h-seccion" style="margin-bottom: 6px">SUSCRÍBETE POR CORREO</h2>
+                <p style="margin: 0 0 12px">Te aviso cuando publico algo. Nada más.</p>
+                <form data-newsletter class="campo" novalidate>
+                    <label for="correo-sus" style="font-weight: 400; font-size: 14px">tu correo</label>
+                    <input id="correo-sus" class="input" type="email" name="email" autocomplete="email"
+                        placeholder="tu@correo.cl" required>
+                    <button type="submit" class="btn-acento" style="margin-top: 4px">suscribirme →</button>
+                </form>
+                <p class="mensaje-form" data-newsletter-mensaje role="status"></p>
+                <p class="ayuda" style="margin: 10px 0 0">Te llega un correo para confirmar y te das de baja con un
+                    clic. ¿Prefieres RSS? <a href="feed.xml">Está aquí</a>.</p>
+            </section>
+
+            <section class="caja sigueme">
+                <h2 class="h-seccion" style="margin-bottom: 10px">¿CÓMO ME SIGUES?</h2>
+                <dl>
+                    <div><dt>en vez de seguir →</dt><dd>suscríbete por <a href="#suscribirse">correo</a> o por <a href="feed.xml">RSS</a></dd></div>
+                    <div><dt>en vez de un like →</dt><dd>firma el <a href="visitas.html">libro de visitas</a></dd></div>
+                    <div><dt>en vez de un DM →</dt><dd><a href="mailto:javierfuenzam@gmail.com">javierfuenzam@gmail.com</a></dd></div>
+                </dl>
+            </section>
+
+            <section class="raya-arriba">
+                <h2 class="h-seccion">SALTAR A</h2>
+                <ul id="saltar-a" class="lista-limpia">
+                    <li><a href="escritos.html">archivo completo</a></li>
+                </ul>
+            </section>
+
+            <section class="raya-arriba">
+                <h2 class="h-seccion">ME GUSTA</h2>
+                <p style="margin: 0">programación, música (escuchar, mezclar y hacer), arte, fotografía, esoterismo,
+                    ciencia de datos e IA, cine, computación y todo lo creativo.</p>
+            </section>
+
+            <!-- SITIOS QUE SIGO: agrega aqui los sitios personales que sigues -->
+            <section class="raya-arriba" hidden>
+                <h2 class="h-seccion">SITIOS QUE SIGO</h2>
+                <ul style="margin: 0; padding-left: 20px"></ul>
+            </section>
+
+            <section class="raya-arriba">
+                <h2 class="h-seccion">MIS OTRAS PÁGINAS</h2>
+                <ul style="margin: 0; padding-left: 20px">
+                    <li><a href="https://github.com/JavierFuenza/Web-Personal" rel="noopener">el código de esta web</a></li>
+                </ul>
+            </section>
+
+            <figure>
+                <img src="img/ATARDECER.JPG" alt="Nubes encendidas por el atardecer" loading="lazy"
+                    style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; border: 2px solid #000">
+                <figcaption style="font-size: 13px; margin-top: 4px">atardecer.jpg — 09.11.2023</figcaption>
+            </figure>
+        </aside>
     </div>
-    <footer>
-        <p class="footer-text">Javier Fuenzalida Martinez</p>
-        <p class="footer-text">javierfuenzam@gmail.com</p>
-        <p class="footer-text"><a href="https://github.com/JavierFuenza/Web-Personal" target="_blank"
-                rel="noopener noreferrer">Open Souce</a></p>
+
+    <footer class="pie">
+        <span>Javier Fuenzalida Martínez — <a href="mailto:javierfuenzam@gmail.com">javierfuenzam@gmail.com</a></span>
+        <span>Hecho a mano. Algo de código con ayuda de LLMs, nada del arte.</span>
+        <a href="https://github.com/JavierFuenza/Web-Personal" rel="noopener">código abierto</a>
     </footer>
 
     <script src="js/config.js"></script>
-    <script src="js/index.js"></script>
-    <script src="js/blog-teaser.js"></script>
+    <script src="js/comun.js"></script>
+    <script src="js/portada.js"></script>
+    <script src="js/anuncio.js"></script>
 </body>
 
 </html>
