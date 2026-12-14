@@ -149,7 +149,15 @@
     });
   }
 
-  document.querySelectorAll('form[data-newsletter]').forEach(conectarNewsletter);
+  function newsletterCerrado(form) {
+    form.hidden = true;
+    const caja = form.parentElement;
+    caja.querySelectorAll('.ayuda').forEach(el => { el.hidden = true; });
+    mensaje(caja.querySelector('[data-newsletter-mensaje]'), 'Las suscripciones por correo abren pronto.');
+  }
+
+  const abierto = typeof NEWSLETTER_ABIERTO === 'undefined' || NEWSLETTER_ABIERTO;
+  document.querySelectorAll('form[data-newsletter]').forEach(abierto ? conectarNewsletter : newsletterCerrado);
 
   // Ano del pie.
   document.querySelectorAll('[data-anio]').forEach(el => { el.textContent = new Date().getFullYear(); });

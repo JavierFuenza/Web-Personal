@@ -14,6 +14,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 html { -webkit-text-size-adjust: 100%; }
 
@@ -358,6 +359,7 @@ figure { margin: 0; }
 .firmas__cab { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-bottom: var(--borde); padding-bottom: 8px; }
 .firmas__cab h2 { margin: 0; font-size: 15px; }
 .firmas__cab span { font-size: 14px; }
+.libro-atabook { display: block; width: 100%; height: 720px; border: var(--borde); margin-top: 16px; background: #fff; }
 .firma { padding: 20px 0; border-bottom: var(--borde-fino); }
 .firma__cab { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; font-size: 14px; }
 .firma__cab strong { font-size: 16px; }

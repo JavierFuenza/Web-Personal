@@ -45,9 +45,20 @@
       $('pag-sig').hidden = pagina <= 1;
       $('pag-ant').href = `?pagina=${pagina + 1}`;
       $('pag-sig').href = `?pagina=${pagina - 1}`;
-    }).catch(() => {
+    }).catch(err => {
+      // Mientras la API no tenga /api/guestbook, se sigue usando el libro de
+      // atabook: se esconde el formulario propio y se incrusta el anterior.
+      if (err.status === 404) return usarAtabook();
       $('firmas-estado').innerHTML = `Las firmas no cargaron. Las antiguas siguen en <a href="${ATABOOK}" rel="noopener">el libro anterior</a>.`;
     });
+  }
+
+  function usarAtabook() {
+    $('firmar').hidden = true;
+    $('firmas-estado').textContent = '';
+    $('lista-firmas').innerHTML =
+      `<iframe src="${ATABOOK}" title="Libro de visitas" class="libro-atabook" loading="lazy"></iframe>`;
+    document.querySelector('.firmas__cab span').textContent = '';
   }
 
   // --- firmar ------------------------------------------------------------------
