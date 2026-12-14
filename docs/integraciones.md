@@ -27,8 +27,8 @@ Mientras no existan, cada página muestra un aviso amable o cae a lo anterior.
 - **Newsletter** (`src/js/comun.js`): abierto con `NEWSLETTER_ABIERTO = true` en `src/js/config.js` (en `false` los formularios muestran "abren pronto"); cualquier `<form data-newsletter>` hace
   `POST /api/newsletter/subscribe` ← `{ email, company }` (trampa vacía) → `{ ok, message }`;
   el sitio muestra `message`.
-- `GET /api/ahora` → `{ lines: [string], updated_at }`: si trae líneas, reemplazan
-  la lista AHORA de la portada (si viene vacío queda el texto fijo).
+- La lista AHORA de la portada sale de la página `/ahora` (`GET /api/site`, bloque `ahora`): la primera
+  línea de cada sección, sin sello, y «· y N más» si la sección tiene varias. `GET /api/ahora` ya no se usa.
 - `GET /api/site` → `{ perfil, fijado, me_gusta, sitios, otras_paginas, ahora }`, cada bloque con su
   `updated_at`: los textos fijos que se editan en la pestaña «página» de la app del CMS. Los marcan
   atributos `data-sitio` en `index.html` y `ahora.html`; los aplican `js/portada.js` y `js/ahora.js`.
@@ -80,3 +80,14 @@ contenido de `[data-sitio="ahora-secciones"]` y muestra la fecha de
 
 Escritos: `/escrito.html?slug={slug}` · fotos: `/foto.html?slug=` · álbumes:
 `/album.html?album=` · libro de visitas: `/visitas.html` · notas: `/#nota-{id}`.
+
+## Caché de JS y CSS
+
+Cloudflare manda los `.js` y `.css` con `max-age=14400` (4 horas, el «Browser Cache TTL» de la zona), así que un
+navegador puede seguir con la versión anterior después de un deploy. Por eso cada HTML los pide con `?v=…`
+(hoy `?v=20261214b`). **Al cambiar cualquier JS o CSS, sube ese valor en todos los `src/*.html`**:
+
+    sed -i 's/?v=20261214b/?v=NUEVO/g' src/*.html
+
+Con «Browser Cache TTL: Respect Existing Headers» en la zona, Pages manda `max-age=0, must-revalidate` y el
+`?v=` deja de ser necesario (igual no estorba).

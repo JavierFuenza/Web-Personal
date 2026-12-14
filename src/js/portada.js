@@ -132,13 +132,21 @@
 
   pestanas.forEach(b => b.addEventListener('click', () => filtrar(b.dataset.filtro)));
 
-  // AHORA corto: si la app ya publico lineas, reemplazan al texto de respaldo.
-  api(RUTAS.ahora).then(d => {
-    const lineas = (d && d.lines || []).filter(Boolean);
-    if (!lineas.length) return;
-    document.querySelector('.ahora-corto ul').innerHTML = lineas.map(l => `<li>${esc(l)}</li>`).join('');
-    if (d.updated_at) document.querySelector('[data-ahora-fecha]').textContent = `actualizado ${fechaMedia(d.updated_at)}`;
-  }).catch(() => {});
+  // AHORA corto: la primera linea de cada seccion de la pagina /ahora, tal como
+  // se edita en la app del CMS (pestaña «página»). Sin datos, queda el HTML.
+  const SELLO = /^\[[^\]]{1,30}\]\s*/;
+  textosSitio().then(t => {
+    const a = t.ahora;
+    const items = ((a && a.secciones) || []).map(sec => {
+      const lineas = String(sec.texto || '').split('\n').map(l => l.trim().replace(SELLO, '')).filter(Boolean);
+      if (!lineas.length) return '';
+      const mas = lineas.length > 1 ? ` <span class="ahora-corto__mas">· y ${lineas.length - 1} más</span>` : '';
+      return `<li><strong>${esc(String(sec.titulo || '').toLowerCase())}</strong> — ${formato(lineas[0])}${mas}</li>`;
+    }).filter(Boolean);
+    if (!items.length) return;
+    document.querySelector('.ahora-corto ul').innerHTML = items.join('');
+    if (a.updated_at) document.querySelector('[data-ahora-fecha]').textContent = `actualizado ${fechaMedia(a.updated_at)}`;
+  });
 
   // Textos fijos editados en el CMS (pestaña «página»). Lo que no venga se
   // queda como esta escrito en index.html.

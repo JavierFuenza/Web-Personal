@@ -187,6 +187,7 @@ textarea.input { resize: vertical; }
 .ahora-corto h2 { margin: 0; font-size: 16px; }
 .ahora-corto h2 span { font-weight: 400; }
 .ahora-corto ul { margin: 12px 0 0; padding-left: 22px; display: flex; flex-direction: column; gap: 4px; }
+.ahora-corto__mas { font-size: 14px; opacity: .7; }
 
 .fijado { border: var(--borde); padding: 24px 28px; margin-top: 32px; }
 .fijado h2 { margin: 6px 0 10px; font-size: 28px; line-height: 1.15; letter-spacing: -0.04em; }
