@@ -32,7 +32,7 @@ Mientras no existan, cada página muestra un aviso amable o cae a lo anterior.
 - `GET /api/notes?limit&offset` → `[{ id, body, url, width, height, published_at }]`: notas cortas de la bitácora
   de la portada (pestaña "— Notas"), pensadas para publicarse desde la app. Cada nota tiene ancla
   `#nota-{id}` en la portada.
-- `feed.xml` (RSS): los enlaces "RSS" apuntan a `/feed.xml`, que aún no existe.
+- `feed.xml` (RSS): no existe todavía. Los enlaces "RSS" se quitaron hasta que exista; al crearlo, volver a enlazarlo en la portada, escritos.html y escrito.html.
 
 ## Anuncio diario (Google Ad Manager)
 
