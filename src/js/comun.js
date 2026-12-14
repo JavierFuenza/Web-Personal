@@ -32,6 +32,9 @@
 
   // Solo deja pasar enlaces http(s); cualquier otra cosa se descarta.
   function urlSegura(u) {
+    // Vacío no es una URL: new URL('', location.href) daría la página misma, y una
+    // nota sin foto terminaba con una <img> rota (Safari la muestra con un «?»).
+    if (u == null || String(u).trim() === '') return '';
     try {
       const url = new URL(String(u || ''), location.href);
       return (url.protocol === 'http:' || url.protocol === 'https:') ? url.href : '';

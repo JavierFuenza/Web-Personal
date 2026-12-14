@@ -468,6 +468,7 @@ figure { margin: 0; }
   .fijado { padding: 18px; }
   .fijado h2 { font-size: 24px; }
   .entrada__meta { width: auto; display: flex; gap: 10px; }
+  .entrada__meta br { display: none; }   /* fecha y tipo en una línea (Safari partía el flex en el <br>) */
   .entrada h3, .entrada h4 { font-size: 22px; }
   .entrada--grande h3 { font-size: 24px; }
   .entrada__nota { font-size: 18px; }
