@@ -83,11 +83,12 @@ Escritos: `/escrito.html?slug={slug}` · fotos: `/foto.html?slug=` · álbumes:
 
 ## Caché de JS y CSS
 
-Cloudflare manda los `.js` y `.css` con `max-age=14400` (4 horas, el «Browser Cache TTL» de la zona), así que un
-navegador puede seguir con la versión anterior después de un deploy. Por eso cada HTML los pide con `?v=…`
-(hoy `?v=20261214b`). **Al cambiar cualquier JS o CSS, sube ese valor en todos los `src/*.html`**:
+Desde el 14-12-2026 la zona usa «Browser Cache TTL: Respect Existing Headers», así que Pages manda JS, CSS y
+HTML con `max-age=0, must-revalidate`: el navegador pregunta cada vez si hay versión nueva y los cambios se
+ven al recargar. Los HTML piden los archivos con `?v=20261214b`; ese valor ya no hace falta subirlo al
+cambiar un JS o CSS.
+
+Si alguna vez la zona vuelve a un TTL fijo (antes era de 4 horas), los navegadores se quedarían con la
+versión vieja hasta que venza. En ese caso hay que subir el `?v=` en todos los `src/*.html`:
 
     sed -i 's/?v=20261214b/?v=NUEVO/g' src/*.html
-
-Con «Browser Cache TTL: Respect Existing Headers» en la zona, Pages manda `max-age=0, must-revalidate` y el
-`?v=` deja de ser necesario (igual no estorba).
