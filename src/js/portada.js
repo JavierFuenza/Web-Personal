@@ -4,7 +4,7 @@
 
 (function () {
   'use strict';
-  const { RUTAS, api, lista, esc, urlSegura, fechaCorta, fechaMedia, mesAnio } = window.JFM;
+  const { RUTAS, api, lista, esc, urlSegura, fechaCorta, fechaMedia, mesAnio, formato, parrafos, textosSitio } = window.JFM;
 
   const cont = document.getElementById('bitacora');
   const estado = document.getElementById('bitacora-estado');
@@ -139,6 +139,40 @@
     document.querySelector('.ahora-corto ul').innerHTML = lineas.map(l => `<li>${esc(l)}</li>`).join('');
     if (d.updated_at) document.querySelector('[data-ahora-fecha]').textContent = `actualizado ${fechaMedia(d.updated_at)}`;
   }).catch(() => {});
+
+  // Textos fijos editados en el CMS (pestaña «página»). Lo que no venga se
+  // queda como esta escrito en index.html.
+  const enlaces = items => (items || [])
+    .map(i => ({ texto: i.texto, url: urlSegura(i.url) })).filter(i => i.url)
+    .map(i => `<li><a href="${esc(i.url)}" rel="noopener">${esc(i.texto || i.url)}</a></li>`).join('');
+
+  textosSitio().then(t => {
+    const $ = sel => document.querySelector(`[data-sitio="${sel}"]`);
+    const p = t.perfil || {};
+    if (p.nombre) $('nombre').textContent = p.nombre;
+    if (p.alias) $('alias').textContent = p.alias;
+    if (p.descripcion) $('descripcion').innerHTML = formato(p.descripcion);
+
+    const f = t.fijado;
+    if (f) {
+      $('fijado').hidden = !f.visible || !f.titulo;
+      if (f.titulo) $('fijado-titulo').innerHTML = formato(f.titulo);
+      if (f.texto) $('fijado-texto').innerHTML = parrafos(f.texto);
+    }
+
+    if (t.me_gusta && t.me_gusta.texto) $('me-gusta').innerHTML = formato(t.me_gusta.texto);
+
+    if (t.sitios) {
+      const html = enlaces(t.sitios.items);
+      $('sitios').querySelector('ul').innerHTML = html;
+      $('sitios').hidden = !html;
+    }
+    if (t.otras_paginas) {
+      const html = enlaces(t.otras_paginas.items);
+      $('otras-paginas').innerHTML = html;
+      $('otras-paginas').closest('section').hidden = !html;
+    }
+  });
 
   // --- datos ----------------------------------------------------------------
 

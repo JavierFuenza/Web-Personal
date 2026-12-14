@@ -29,6 +29,11 @@ Mientras no existan, cada página muestra un aviso amable o cae a lo anterior.
   el sitio muestra `message`.
 - `GET /api/ahora` → `{ lines: [string], updated_at }`: si trae líneas, reemplazan
   la lista AHORA de la portada (si viene vacío queda el texto fijo).
+- `GET /api/site` → `{ perfil, fijado, me_gusta, sitios, otras_paginas, ahora }`, cada bloque con su
+  `updated_at`: los textos fijos que se editan en la pestaña «página» de la app del CMS. Los marcan
+  atributos `data-sitio` en `index.html` y `ahora.html`; los aplican `js/portada.js` y `js/ahora.js`.
+  Un bloque que no viene (nunca guardado, o API caída) deja el texto del HTML. Formato en línea:
+  `**negrita**`, `*cursiva*`, `==resaltado==` y `[texto](https://…)` (`JFM.formato`, que escapa todo antes).
 - `GET /api/notes?limit&offset` → `[{ id, body, url, width, height, published_at }]`: notas cortas de la bitácora
   de la portada (pestaña "— Notas"), pensadas para publicarse desde la app. Cada nota tiene ancla
   `#nota-{id}` en la portada.
@@ -47,8 +52,11 @@ manifest y detrás de Access. Este sitio no enlaza ningún manifest.
 
 ## Página /ahora
 
-`src/ahora.html` es contenido estático: se edita a mano. La fecha de
-"actualizado" está oculta (`hidden`) hasta que se ponga una real.
+Se edita en el CMS (app › «página» › PÁGINA /AHORA): bajada y secciones
+`{titulo, texto}`. Una línea es un párrafo y varias son una lista; `[en curso] …`
+o `[idea] …` al inicio de una línea pone un sello. `js/ahora.js` reemplaza el
+contenido de `[data-sitio="ahora-secciones"]` y muestra la fecha de
+"actualizado". Lo escrito en `src/ahora.html` queda de respaldo.
 
 ## Enlaces que usa el correo del newsletter
 

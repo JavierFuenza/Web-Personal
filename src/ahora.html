@@ -25,12 +25,14 @@
             <div class="migas"><a href="index.html">perfil</a> / ahora</div>
             <header class="cabecera" style="padding-bottom: 24px">
                 <h1>Ahora<span class="cursor">_</span></h1>
-                <p class="bajada">En qué estoy en esta etapa de mi vida. Si no nos vemos hace tiempo, esto es lo que te
+                <p class="bajada" data-sitio="ahora-bajada">En qué estoy en esta etapa de mi vida. Si no nos vemos hace tiempo, esto es lo que te
                     contaría.</p>
-                <!-- Cambia la fecha y quita "hidden" cuando actualices esta pagina -->
-                <div class="etiqueta-negra" hidden>actualizado: <time datetime="2026-12">diciembre 2026</time></div>
+                <!-- La fecha la pone js/ahora.js cuando la pagina se edita desde el CMS -->
+                <div class="etiqueta-negra" data-sitio="ahora-fecha" hidden>actualizado: <time></time></div>
             </header>
 
+            <!-- Secciones: se editan en el CMS (pestaña «página»); estas son el respaldo -->
+            <div data-sitio="ahora-secciones">
             <section class="fila-ahora">
                 <h2>TRABAJO</h2>
                 <p>En el proyecto <strong>Aguas Transparentes</strong>, entre DUOC y la DGA.</p>
@@ -59,12 +61,7 @@
                 <h2>CUERPO</h2>
                 <p>Haciendo ejercicio y tratando de mantenerme dentro de la dieta (cuesta).</p>
             </section>
-            <!-- ESCUCHANDO: descomenta y completa
-            <section class="fila-ahora">
-                <h2>ESCUCHANDO</h2>
-                <p>…</p>
-            </section>
-            -->
+            </div>
 
             <p style="margin: 20px 0 0; font-size: 15px">Más detalles de todo esto en mis <a
                     href="escritos.html">escritos</a>. ¿Te interesa colaborar en algo de esta lista? <a
@@ -99,6 +96,7 @@
 
     <script src="js/config.js"></script>
     <script src="js/comun.js"></script>
+    <script src="js/ahora.js"></script>
     <script src="js/anuncio.js"></script>
 </body>
 
