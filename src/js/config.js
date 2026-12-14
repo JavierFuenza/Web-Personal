@@ -3,6 +3,5 @@
 const API_BASE = "https://api.javierfuenzam.com";
 
 // Newsletter: en false, los formularios de suscripcion se reemplazan por un
-// aviso de "abren pronto". Pasar a true cuando exista
-// POST /api/newsletter/subscribe en el Worker.
-const NEWSLETTER_ABIERTO = false;
+// aviso de "abren pronto" (sirve para cerrarlas sin tocar el HTML).
+const NEWSLETTER_ABIERTO = true;

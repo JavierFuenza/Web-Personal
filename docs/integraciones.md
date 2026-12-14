@@ -24,7 +24,7 @@ Mientras no existan, cada página muestra un aviso amable o cae a lo anterior.
   - `GET /api/guestbook?page=N&limit=20` → `{ items: [{ id, name, website, website_label, message, reply, created_at }], page, pages, total }`, solo firmas aprobadas, de la más nueva a la más antigua. Cada firma tiene ancla `#firma-{id}`.
   - `POST /api/guestbook` ← `{ name, website, message, human, company }`. `human` es la respuesta a "tres más cuatro"; `company` es la trampa y va vacía. Responde `{ ok, message }`; con error 400/429 `{ ok: false, error: 'name'|'website'|'message'|'human'|'rate_limit', message }` y el sitio muestra `message` y enfoca el campo.
   - Si el GET responde 404 (la ruta aún no existe), la página esconde el formulario e incrusta el libro de atabook; con otros errores, lo enlaza.
-- **Newsletter** (`src/js/comun.js`): apagado con `NEWSLETTER_ABIERTO = false` en `src/js/config.js` (los formularios muestran "abren pronto"); al encenderlo, cualquier `<form data-newsletter>` hace
+- **Newsletter** (`src/js/comun.js`): abierto con `NEWSLETTER_ABIERTO = true` en `src/js/config.js` (en `false` los formularios muestran "abren pronto"); cualquier `<form data-newsletter>` hace
   `POST /api/newsletter/subscribe` ← `{ email, company }` (trampa vacía) → `{ ok, message }`;
   el sitio muestra `message`.
 - `GET /api/ahora` → `{ lines: [string], updated_at }`: si trae líneas, reemplazan
