@@ -86,7 +86,7 @@
       <article class="entrada" data-tipo="nota"${n.id != null ? ` id="nota-${esc(n.id)}"` : ''}>
         <div class="entrada__meta"><time>${esc(fechaCorta(fechaDe(n)))}</time><br>— nota</div>
         <div class="entrada__cuerpo">
-          <p class="entrada__nota" style="white-space: pre-line">${esc(n.body || n.text || n.content)}</p>
+          <p class="entrada__nota" style="white-space: pre-line">${formato(n.body || n.text || n.content)}</p>
           ${urlSegura(n.url) ? `<img src="${esc(urlSegura(n.url))}" alt="" loading="lazy" style="display: block; width: 100%; max-width: 620px; height: auto; margin-top: 12px; border: 2px solid #000"${n.width && n.height ? ` width="${esc(n.width)}" height="${esc(n.height)}"` : ''}>` : ''}
         </div>
       </article>`;

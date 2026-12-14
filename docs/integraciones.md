@@ -32,8 +32,26 @@ Mientras no existan, cada página muestra un aviso amable o cae a lo anterior.
 - `GET /api/site` → `{ perfil, fijado, me_gusta, sitios, otras_paginas, ahora }`, cada bloque con su
   `updated_at`: los textos fijos que se editan en la pestaña «página» de la app del CMS. Los marcan
   atributos `data-sitio` en `index.html` y `ahora.html`; los aplican `js/portada.js` y `js/ahora.js`.
-  Un bloque que no viene (nunca guardado, o API caída) deja el texto del HTML. Formato en línea:
-  `**negrita**`, `*cursiva*`, `==resaltado==` y `[texto](https://…)` (`JFM.formato`, que escapa todo antes).
+  Un bloque que no viene (nunca guardado, o API caída) deja el texto del HTML.
+
+## Formato de los textos
+
+`JFM.formato` (`src/js/comun.js`) es el formato en línea de todo el sitio: escritos, notas, descripciones
+de fotos y los textos de la pestaña «página». Escapa todo antes y aparta código y enlaces mientras aplica
+el énfasis, así que un `_` o `*` dentro de una URL no la rompe.
+
+| Escribes | Sale |
+| --- | --- |
+| `**negrita**` | **negrita** |
+| `*cursiva*` o `_cursiva_` | *cursiva* |
+| `~~tachado~~` | ~~tachado~~ |
+| `==resaltado==` | resaltado (`<mark>`) |
+| `` `código` `` | `código` |
+| `[texto](https://…)` | enlace (solo http/https) |
+| `![alt](https://…)` | imagen, solo en escritos |
+
+Los escritos además aceptan bloques de Markdown (`##` subtítulos, listas, citas, código, `---`) en
+`src/js/escrito.js`. La lista corta de «ahora», títulos y el libro de visitas son texto plano.
 - `GET /api/notes?limit&offset` → `[{ id, body, url, width, height, published_at }]`: notas cortas de la bitácora
   de la portada (pestaña "— Notas"), pensadas para publicarse desde la app. Cada nota tiene ancla
   `#nota-{id}` en la portada.

@@ -6,14 +6,14 @@
 
 (function () {
   'use strict';
-  const { RUTAS, BLOG_ANTIGUO, api, lista, esc, urlSegura, fechaLarga } = window.JFM;
+  const { RUTAS, BLOG_ANTIGUO, api, lista, esc, urlSegura, fechaLarga, formato } = window.JFM;
 
   const slug = new URLSearchParams(location.search).get('slug');
   const $ = id => document.getElementById(id);
 
   // --- HTML seguro ----------------------------------------------------------
 
-  const ETIQUETAS = new Set(['P', 'BR', 'H2', 'H3', 'H4', 'STRONG', 'B', 'EM', 'I', 'U', 'S', 'MARK', 'A', 'UL',
+  const ETIQUETAS = new Set(['P', 'BR', 'H2', 'H3', 'H4', 'STRONG', 'B', 'EM', 'I', 'U', 'S', 'DEL', 'MARK', 'A', 'UL',
     'OL', 'LI', 'BLOCKQUOTE', 'PRE', 'CODE', 'IMG', 'FIGURE', 'FIGCAPTION', 'HR', 'SPAN', 'SUP', 'SUB']);
   const ATRIBUTOS = { A: ['href', 'title'], IMG: ['src', 'alt', 'width', 'height', 'title'] };
 
@@ -53,15 +53,8 @@
 
   // --- Markdown minimo ------------------------------------------------------
 
-  function enLinea(t) {
-    return esc(t)
-      .replace(/`([^`]+)`/g, '<code>$1</code>')
-      .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_, alt, u) => (u = u.replace(/&amp;/g, '&'), urlSegura(u)) ? `<img src="${esc(urlSegura(u))}" alt="${alt}" loading="lazy">` : '')
-      .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, txt, u) => (u = u.replace(/&amp;/g, '&'), urlSegura(u)) ? `<a href="${esc(urlSegura(u))}">${txt}</a>` : txt)
-      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-      .replace(/(^|[^*])\*([^*\s][^*]*)\*/g, '$1<em>$2</em>')
-      .replace(/==([^=]+)==/g, '<mark>$1</mark>');
-  }
+  // Formato en linea comun a todo el sitio (comun.js), con imagenes.
+  const enLinea = t => formato(t, { imagenes: true });
 
   function markdown(md) {
     const bloques = String(md).replace(/\r\n/g, '\n').split(/\n{2,}/);
