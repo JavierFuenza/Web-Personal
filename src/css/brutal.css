@@ -1,9 +1,17 @@
 /* javierfuenzam.com — diseño brutalista (v3)
    Una sola hoja para todo el sitio. Blanco, negro y un acento.
-   Monoespaciada para la interfaz, serif para leer. */
+   Monoespaciada para la interfaz, serif para leer.
+
+   Modo oscuro: --negro es "el color del texto" y --blanco "el del fondo", así
+   que basta con invertirlos. Sigue al sistema (prefers-color-scheme) salvo que
+   el visitante elija con el botón de la barra: <html data-tema="claro|oscuro">,
+   guardado en localStorage 'jfm:tema' (ver el <script> del <head> y comun.js).
+   --sobre-acento es el texto encima del rojo, blanco en los dos modos. */
 
 :root {
+  color-scheme: light;
   --acento: #E00000;
+  --sobre-acento: #FFF;
   --negro: #000;
   --blanco: #FFF;
   --borde: 2px solid var(--negro);
@@ -11,6 +19,21 @@
   --mono: ui-monospace, "Courier New", monospace;
   --serif: Georgia, "Times New Roman", serif;
   --ancho: 1240px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) {
+    color-scheme: dark;
+    --acento: #FF3B3B;
+    --negro: #EDEDED;
+    --blanco: #111;
+  }
+}
+:root[data-tema="oscuro"] {
+  color-scheme: dark;
+  --acento: #FF3B3B;
+  --negro: #EDEDED;
+  --blanco: #111;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -31,13 +54,13 @@ body {
 img { max-width: 100%; }
 
 a { color: var(--negro); text-decoration: underline; text-underline-offset: 3px; }
-a:hover { color: var(--blanco); background: var(--acento); }
+a:hover { color: var(--sobre-acento); background: var(--acento); }
 a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
   outline: 3px solid var(--acento);
   outline-offset: 2px;
 }
 
-mark { background: var(--acento); color: var(--blanco); padding: 0 4px; }
+mark { background: var(--acento); color: var(--sobre-acento); padding: 0 4px; }
 
 .solo-lector {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
@@ -62,6 +85,22 @@ mark { background: var(--acento); color: var(--blanco); padding: 0 4px; }
 .nav__links { display: flex; flex-wrap: wrap; gap: 4px 22px; }
 .nav__links a[aria-current="page"] { font-weight: 700; text-decoration-thickness: 3px; }
 .nav__sus { border: var(--borde); padding: 6px 12px; text-decoration: none; font-weight: 700; }
+.nav__fin { display: flex; align-items: center; gap: 10px; }
+.nav__tema {
+  font: inherit; font-size: 14px; cursor: pointer; background: var(--blanco); color: var(--negro);
+  border: var(--borde); padding: 5px 10px; min-height: 36px; white-space: nowrap;
+}
+.nav__tema:hover { background: var(--negro); color: var(--blanco); }
+.nav__tema { display: none; }           /* sin JS no hay botón */
+.js .nav__tema { display: inline-block; }
+/* El texto dice a qué modo cambia: en claro «oscuro», en oscuro «claro». */
+.nav__tema-claro { display: none; }
+:root[data-tema="oscuro"] .nav__tema-oscuro { display: none; }
+:root[data-tema="oscuro"] .nav__tema-claro { display: inline; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) .nav__tema-oscuro { display: none; }
+  :root:not([data-tema="claro"]) .nav__tema-claro { display: inline; }
+}
 
 /* ---------- layout ---------- */
 
@@ -127,8 +166,8 @@ mark { background: var(--acento); color: var(--blanco); padding: 0 4px; }
 }
 .btn { background: var(--negro); color: var(--blanco); border: var(--borde); }
 .btn-borde { background: var(--blanco); color: var(--negro); border: var(--borde); padding: 10px 16px; }
-.btn-acento { background: var(--acento); color: var(--blanco); border: 2px solid var(--acento); }
-.btn:hover, .btn-borde:hover, .btn-acento:hover { background: var(--acento); color: var(--blanco); border-color: var(--acento); }
+.btn-acento { background: var(--acento); color: var(--sobre-acento); border: 2px solid var(--acento); }
+.btn:hover, .btn-borde:hover, .btn-acento:hover { background: var(--acento); color: var(--sobre-acento); border-color: var(--acento); }
 .btn-borde--claro { background: transparent; color: var(--blanco); border-color: var(--blanco); }
 .btn[disabled], .btn-acento[disabled] { opacity: 0.5; cursor: wait; }
 .botones { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -245,7 +284,7 @@ figure { margin: 0; }
 
 .album-destacado { display: block; text-decoration: none; border: var(--borde); }
 .album-destacado:hover { background: none; color: var(--negro); }
-.album-destacado:hover .album-destacado__titulo { background: var(--acento); color: var(--blanco); }
+.album-destacado:hover .album-destacado__titulo { background: var(--acento); color: var(--sobre-acento); }
 .tira {
   display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px; background: var(--negro); padding: 2px;
 }
@@ -379,6 +418,10 @@ figure { margin: 0; }
 
 /* ---------- móvil ---------- */
 
+@media (max-width: 420px) {
+  .nav__tema-txt { display: none; }   /* solo el ícono; el botón tiene aria-label */
+}
+
 @media (max-width: 680px) {
   body { line-height: 1.55; }
 
@@ -389,6 +432,8 @@ figure { margin: 0; }
     gap: 10px 12px;
   }
   .nav__sus { padding: 8px 10px; font-size: 14px; }
+  .nav__fin { gap: 6px; }
+  .nav__tema { padding: 6px 8px; min-height: 38px; min-width: 38px; }
   .nav__links {
     grid-column: 1 / -1;
     order: 3;
