@@ -160,6 +160,23 @@
   const abierto = typeof NEWSLETTER_ABIERTO === 'undefined' || NEWSLETTER_ABIERTO;
   document.querySelectorAll('form[data-newsletter]').forEach(abierto ? conectarNewsletter : newsletterCerrado);
 
+  // Modo claro/oscuro. Sin elección guardada sigue al sistema; el botón de la
+  // barra elige el contrario del que se ve. Si lo elegido coincide con el
+  // sistema, se borra la elección y la página vuelve a seguir al sistema.
+  const oscuroSistema = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : { matches: false };
+  const raiz = document.documentElement;
+  document.querySelectorAll('.nav__tema').forEach(b => b.addEventListener('click', () => {
+    const actual = raiz.dataset.tema || (oscuroSistema.matches ? 'oscuro' : 'claro');
+    const nuevo = actual === 'oscuro' ? 'claro' : 'oscuro';
+    const sistema = oscuroSistema.matches ? 'oscuro' : 'claro';
+    try {
+      if (nuevo === sistema) localStorage.removeItem('jfm:tema');
+      else localStorage.setItem('jfm:tema', nuevo);
+    } catch {}
+    if (nuevo === sistema) delete raiz.dataset.tema;
+    else raiz.dataset.tema = nuevo;
+  }));
+
   // Ano del pie.
   document.querySelectorAll('[data-anio]').forEach(el => { el.textContent = new Date().getFullYear(); });
 

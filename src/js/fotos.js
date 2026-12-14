@@ -52,7 +52,7 @@
     if (virtuales.length) {
       $('albumes-virtuales').innerHTML = virtuales.map(accesoVirtual).join('');
       $('albumes-virtuales').hidden = false;
-      if (!reales.length) $('albumes-virtuales').style.borderTop = '2px solid #000';
+      if (!reales.length) $('albumes-virtuales').style.borderTop = 'var(--borde)';
     }
     $('albumes-estado').textContent = albumes.length ? '' : 'Todavía no hay álbumes.';
 
