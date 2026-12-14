@@ -17,6 +17,7 @@
     escritoPorSlug: slug => `/api/entries/by-slug/${encodeURIComponent(slug)}`,
     notas: '/api/notes',
     ahora: '/api/ahora',
+    textosSitio: '/api/site',
     libroVisitas: '/api/guestbook',
     suscribir: '/api/newsletter/subscribe',
   };
@@ -162,9 +163,39 @@
   // Ano del pie.
   document.querySelectorAll('[data-anio]').forEach(el => { el.textContent = new Date().getFullYear(); });
 
+  // --- textos editables desde el CMS (pestaña «página» de la app) ---------------
+  // Formato en linea minimo: **negrita**, *cursiva*, ==resaltado== y
+  // [texto](https://...). Todo se escapa antes; los enlaces pasan por urlSegura.
+  function formato(texto) {
+    const desescapar = s => s.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"');
+    return esc(texto)
+      .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, u) => {
+        const url = urlSegura(desescapar(u));
+        return url ? `<a href="${esc(url)}" rel="noopener">${t}</a>` : t;
+      })
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/(^|[^*])\*([^*\s][^*]*?)\*(?!\*)/g, '$1<em>$2</em>')
+      .replace(/==(.+?)==/g, '<mark>$1</mark>');
+  }
+
+  // Parrafos separados por una linea en blanco.
+  function parrafos(texto) {
+    return String(texto || '').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean)
+      .map(p => `<p>${formato(p).replace(/\n/g, '<br>')}</p>`).join('');
+  }
+
+  // GET /api/site una sola vez por pagina. Un bloque que falta (o la API caida)
+  // deja el texto escrito en el HTML.
+  let textos = null;
+  function textosSitio() {
+    if (!textos) textos = api(RUTAS.textosSitio, { timeout: 6000 }).then(d => d || {}).catch(() => ({}));
+    return textos;
+  }
+
   window.JFM = {
     RUTAS, BLOG_ANTIGUO,
     esc, urlSegura, fechaCorta, fechaMedia, fechaLarga, mesAnio,
     api, postJSON, lista, mensaje,
+    formato, parrafos, textosSitio,
   };
 })();
