@@ -56,24 +56,66 @@
   // Formato en linea comun a todo el sitio (comun.js), con imagenes.
   const enLinea = t => formato(t, { imagenes: true });
 
+  // Conversor de Markdown linea por linea (como lo hacia mistune en el blog
+  // antiguo): un subtitulo, una lista, una cita o un separador se reconocen
+  // aunque no tengan una linea en blanco antes. Cada linea de texto es su
+  // propio parrafo, porque asi se escribe desde el telefono.
+  const RE = {
+    cerco: /^```/,
+    titulo: /^(#{1,6})\s+(.+?)\s*#*$/,
+    raya: /^(?:-{3,}|\*{3,}|_{3,})$/,
+    vineta: /^[-*+]\s+/,
+    numero: /^(\d+)[.)]\s+/,
+    cita: /^>\s?/,
+  };
+
   function markdown(md) {
-    const bloques = String(md).replace(/\r\n/g, '\n').split(/\n{2,}/);
-    return bloques.map(b => {
-      const t = b.trim();
-      if (!t) return '';
-      if (t.startsWith('```')) return `<pre><code>${esc(t.replace(/^```\w*\n?|```$/g, ''))}</code></pre>`;
-      const h = t.match(/^(#{1,4})\s+(.+)$/);
-      if (h && !t.includes('\n')) {
-        const n = Math.min(4, Math.max(2, h[1].length));
-        return `<h${n}>${enLinea(h[2])}</h${n}>`;
+    const lineas = String(md).replace(/\r\n?/g, '\n').split('\n');
+    const out = [];
+    let i = 0;
+    // Junta las lineas seguidas que cumplen `re` (sin cortar en lineas vacias).
+    const juntar = re => {
+      const grupo = [];
+      while (i < lineas.length && re.test(lineas[i].trim())) grupo.push(lineas[i++].trim());
+      return grupo;
+    };
+    while (i < lineas.length) {
+      const t = lineas[i].trim();
+      if (!t) { i++; continue; }
+      if (RE.cerco.test(t)) {
+        const codigo = [];
+        i++;
+        while (i < lineas.length && !RE.cerco.test(lineas[i].trim())) codigo.push(lineas[i++]);
+        i++; // cierre
+        out.push(`<pre><code>${esc(codigo.join('\n'))}</code></pre>`);
+        continue;
       }
-      if (/^---+$/.test(t)) return '<hr>';
-      const lineas = t.split('\n');
-      if (lineas.every(l => /^\s*[-*]\s+/.test(l))) return `<ul>${lineas.map(l => `<li>${enLinea(l.replace(/^\s*[-*]\s+/, ''))}</li>`).join('')}</ul>`;
-      if (lineas.every(l => /^\s*\d+[.)]\s+/.test(l))) return `<ol>${lineas.map(l => `<li>${enLinea(l.replace(/^\s*\d+[.)]\s+/, ''))}</li>`).join('')}</ol>`;
-      if (lineas.every(l => /^>\s?/.test(l))) return `<blockquote><p>${lineas.map(l => enLinea(l.replace(/^>\s?/, ''))).join('<br>')}</p></blockquote>`;
-      return `<p>${lineas.map(enLinea).join('<br>')}</p>`;
-    }).join('\n');
+      const h = t.match(RE.titulo);
+      if (h) {
+        const n = Math.min(4, Math.max(2, h[1].length));
+        out.push(`<h${n}>${enLinea(h[2])}</h${n}>`);
+        i++;
+        continue;
+      }
+      if (RE.raya.test(t)) { out.push('<hr>'); i++; continue; }
+      if (RE.vineta.test(t)) {
+        out.push(`<ul>${juntar(RE.vineta).map(l => `<li>${enLinea(l.replace(RE.vineta, ''))}</li>`).join('')}</ul>`);
+        continue;
+      }
+      const num = t.match(RE.numero);
+      if (num) {
+        const desde = Number(num[1]);
+        out.push(`<ol${desde !== 1 ? ` start="${desde}"` : ''}>${juntar(RE.numero).map(l => `<li>${enLinea(l.replace(RE.numero, ''))}</li>`).join('')}</ol>`);
+        continue;
+      }
+      if (RE.cita.test(t)) {
+        out.push(`<blockquote>${juntar(RE.cita).map(l => `<p>${enLinea(l.replace(RE.cita, ''))}</p>`).join('')}</blockquote>`);
+        continue;
+      }
+      out.push(`<p>${enLinea(t)}</p>`);
+      i++;
+    }
+    return out.join('\n');
   }
 
   function cuerpoHTML(p) {

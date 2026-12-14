@@ -51,7 +51,8 @@ el énfasis, así que un `_` o `*` dentro de una URL no la rompe.
 | `![alt](https://…)` | imagen, solo en escritos |
 
 Los escritos además aceptan bloques de Markdown (`##` subtítulos, listas, citas, código, `---`) en
-`src/js/escrito.js`. La lista corta de «ahora», títulos y el libro de visitas son texto plano.
+`src/js/escrito.js`. El conversor va línea por línea, como mistune en el blog antiguo: un subtítulo o una lista
+se reconocen aunque no haya una línea en blanco antes, y cada línea de texto es un párrafo. La lista corta de «ahora», títulos y el libro de visitas son texto plano.
 - `GET /api/notes?limit&offset` → `[{ id, body, url, width, height, published_at }]`: notas cortas de la bitácora
   de la portada (pestaña "— Notas"), pensadas para publicarse desde la app. Cada nota tiene ancla
   `#nota-{id}` en la portada.
