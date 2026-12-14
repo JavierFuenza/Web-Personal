@@ -163,19 +163,44 @@
   // Ano del pie.
   document.querySelectorAll('[data-anio]').forEach(el => { el.textContent = new Date().getFullYear(); });
 
-  // --- textos editables desde el CMS (pestaña «página» de la app) ---------------
-  // Formato en linea minimo: **negrita**, *cursiva*, ==resaltado== y
-  // [texto](https://...). Todo se escapa antes; los enlaces pasan por urlSegura.
-  function formato(texto) {
-    const desescapar = s => s.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"');
-    return esc(texto)
-      .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, u) => {
-        const url = urlSegura(desescapar(u));
-        return url ? `<a href="${esc(url)}" rel="noopener">${t}</a>` : t;
-      })
+  // --- formato en linea ---------------------------------------------------------
+  // El mismo en todo el sitio: escritos, notas, descripciones de fotos y los
+  // textos de la pestaña «página» de la app del CMS.
+  //   **negrita**   *cursiva* o _cursiva_   ~~tachado~~   ==resaltado==
+  //   `codigo`      [texto](https://...)    ![alt](https://...) solo con imagenes: true
+  // Todo se escapa antes. Codigo, enlaces e imagenes se apartan mientras se
+  // aplica el enfasis, para que un _ o un * dentro de una URL no la rompa.
+  function enfasis(s) {
+    return s
       .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-      .replace(/(^|[^*])\*([^*\s][^*]*?)\*(?!\*)/g, '$1<em>$2</em>')
-      .replace(/==(.+?)==/g, '<mark>$1</mark>');
+      .replace(/~~(.+?)~~/g, '<del>$1</del>')
+      .replace(/==(.+?)==/g, '<mark>$1</mark>')
+      .replace(/(^|[^*\w])\*([^*\s](?:[^*]*?[^*\s])?)\*(?![*\w])/g, '$1<em>$2</em>')
+      .replace(/(^|[^\w])_([^_\s](?:[^_]*?[^_\s])?)_(?!\w)/g, '$1<em>$2</em>');
+  }
+
+  function formato(texto, { imagenes = false } = {}) {
+    const apartados = [];
+    const apartar = html => `\u0000${apartados.push(html) - 1}\u0000`;
+    const url = u => urlSegura(u.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"'));
+    const s = esc(String(texto ?? '').replace(/\u0000/g, ''))
+      .replace(/`([^`]+)`/g, (m, c) => apartar(`<code>${c}</code>`))
+      .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (m, alt, u) => {
+        const v = url(u);
+        return imagenes && v ? apartar(`<img src="${esc(v)}" alt="${alt}" loading="lazy">`) : alt;
+      })
+      .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, u) => {
+        const v = url(u);
+        return v ? apartar(`<a href="${esc(v)}" rel="noopener">${enfasis(t)}</a>`) : t;
+      });
+    return enfasis(s).replace(/\u0000(\d+)\u0000/g, (m, i) => apartados[i]);
+  }
+
+  // El mismo texto sin marcas, para atributos (alt, title).
+  function sinFormato(texto) {
+    const d = document.createElement('div');
+    d.innerHTML = formato(texto);
+    return d.textContent;
   }
 
   // Parrafos separados por una linea en blanco.
@@ -196,6 +221,6 @@
     RUTAS, BLOG_ANTIGUO,
     esc, urlSegura, fechaCorta, fechaMedia, fechaLarga, mesAnio,
     api, postJSON, lista, mensaje,
-    formato, parrafos, textosSitio,
+    formato, sinFormato, parrafos, textosSitio,
   };
 })();

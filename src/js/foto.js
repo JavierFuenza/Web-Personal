@@ -4,7 +4,7 @@
 
 (function () {
   'use strict';
-  const { RUTAS, api, lista, esc, urlSegura, fechaMedia } = window.JFM;
+  const { RUTAS, api, lista, esc, urlSegura, fechaMedia, formato, sinFormato } = window.JFM;
   const $ = id => document.getElementById(id);
 
   const params = new URLSearchParams(location.search);
@@ -28,11 +28,11 @@
 
     const img = $('foto');
     img.src = urlSegura(f.url);
-    img.alt = f.alt || f.description || titulo;
+    img.alt = f.alt || (f.description ? sinFormato(f.description) : '') || titulo;
     if (f.width && f.height) img.style.aspectRatio = `${f.width} / ${f.height}`;
     img.hidden = false;
 
-    if (f.description) { $('descripcion').textContent = f.description; $('descripcion').hidden = false; }
+    if (f.description) { $('descripcion').innerHTML = formato(f.description); $('descripcion').hidden = false; }
 
     if (album == null) album = f.album_id != null ? String(f.album_id) : 'all';
     urlAlbum = `album.html?album=${encodeURIComponent(album)}`;
