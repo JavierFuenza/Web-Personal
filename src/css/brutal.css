@@ -445,12 +445,18 @@ figure { margin: 0; }
     margin: 0 -16px;
     padding-left: 16px;
     padding-right: 16px;
+    scrollbar-width: none;            /* se desliza con el dedo; sin barra gris debajo */
   }
+  .nav__links::-webkit-scrollbar { display: none; }
   .nav__largo { display: none; }
 
   .contenedor { padding: 20px 16px 40px; }
   .columnas, .columnas--48 { gap: 36px; }
   .col-lateral--abajo { padding-top: 0; }
+  /* En el teléfono el título va primero y abajo quedan solo los temas: el enlace
+     a todos los escritos ya está en «otros escritos» y un índice al final no sirve. */
+  .col-lateral--escrito { order: 2; }
+  .col-lateral--escrito > div:first-child, .col-lateral--escrito .indice-escrito { display: none; }
 
   .cabecera h1, .titulo-grande { font-size: 40px; }
   .h-card { gap: 18px; }
