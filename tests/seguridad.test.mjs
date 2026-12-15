@@ -369,7 +369,7 @@ function cspDe(reglas, ruta) {
 
 const directiva = (csp, nombre) => (csp.split(';').map(s => s.trim()).find(s => s.startsWith(nombre + ' ')) || '');
 
-pendiente('WEB-01', 'src/_headers define CSP, nosniff, frame-ancestors, Referrer-Policy y HSTS', async () => {
+test('src/_headers define CSP, nosniff, frame-ancestors, Referrer-Policy y HSTS', async () => {
   const reglas = reglasHeaders();
   assert.ok(reglas, 'falta src/_headers');
   for (const f of await htmls()) {
@@ -390,7 +390,7 @@ pendiente('WEB-01', 'src/_headers define CSP, nosniff, frame-ancestors, Referrer
   }
 });
 
-pendiente('WEB-01', 'la CSP permite el script en linea del tema por su hash', async () => {
+test('la CSP permite el script en linea del tema por su hash', async () => {
   const reglas = reglasHeaders();
   assert.ok(reglas, 'falta src/_headers');
   for (const f of await htmls()) {
@@ -402,7 +402,7 @@ pendiente('WEB-01', 'la CSP permite el script en linea del tema por su hash', as
   }
 });
 
-pendiente('WEB-01', 'con la CSP puesta, el sitio funciona sin violaciones', async () => {
+test('con la CSP puesta, el sitio funciona sin violaciones', async () => {
   assert.ok(reglasHeaders(), 'falta src/_headers');
   for (const pagina of ['index.html', 'escritos.html', 'escrito.html?slug=hola', 'fotos.html', 'album.html?album=1',
     'foto.html?slug=playa', 'visitas.html', 'ahora.html']) {
@@ -417,7 +417,7 @@ pendiente('WEB-01', 'con la CSP puesta, el sitio funciona sin violaciones', asyn
   }
 });
 
-pendiente('WEB-01', 'con la CSP puesta, un script inyectado no corre aunque escape del sanitizador', async () => {
+test('con la CSP puesta, un script inyectado no corre aunque escape del sanitizador', async () => {
   assert.ok(reglasHeaders(), 'falta src/_headers');
   const { page, contexto } = await abrir('index.html', { datos: datosBenignos });
   try {
