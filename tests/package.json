@@ -1,0 +1,12 @@
+{
+  "name": "web-personal-pruebas",
+  "private": true,
+  "description": "Pruebas de seguridad del sitio en Chromium (Playwright). No es parte del sitio: Pages sirve solo src/.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test --test-concurrency=1"
+  },
+  "devDependencies": {
+    "playwright": "^1.50.0"
+  }
+}
