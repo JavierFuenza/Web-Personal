@@ -1,0 +1,8 @@
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self' 'sha256-oggeJTJponOQ17HMAvH4SwnTmofMyRpXHhbEoceDeRY='; style-src 'self' 'unsafe-inline'; img-src 'self' https:; connect-src https://api.javierfuenzam.com; font-src 'self'; frame-src https://javierfuenzam.atabook.org; form-action 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Cross-Origin-Opener-Policy: same-origin
